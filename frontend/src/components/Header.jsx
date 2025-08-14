@@ -128,7 +128,7 @@ const Header = () => {
                   className="text-left py-2 text-sm font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  {t('about')}
+                  {t('aboutYuliya')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('testimonials')}
