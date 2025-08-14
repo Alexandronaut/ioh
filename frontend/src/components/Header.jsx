@@ -57,7 +57,7 @@ const Header = () => {
               className="text-sm font-medium hover:text-opacity-70 transition-colors"
               style={{ color: 'var(--text-primary)' }}
             >
-              {t('about')}
+              {t('aboutYuliya')}
             </button>
             <button 
               onClick={() => scrollToSection('testimonials')}
