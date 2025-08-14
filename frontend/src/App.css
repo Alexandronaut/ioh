@@ -260,11 +260,11 @@
   border-color: var(--text-primary);
 }
 
-/* Wellness Interface Cards - Improved Layout */
+/* Wellness Interface Cards - FIXED LAYOUT */
 .voice-card {
   background: var(--bg-card);
-  border-radius: 0.75rem; /* Rounded rectangle - Medium corner radius */
-  padding: 1.5rem;
+  border-radius: 0.75rem;
+  padding: 0;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
   transition: all 0.3s ease;
   position: relative;
@@ -273,6 +273,7 @@
   flex-direction: column;
   height: 100%;
   min-height: 200px;
+  width: 100%;
 }
 
 .voice-card:hover {
@@ -333,7 +334,7 @@
   gap: 1rem;
 }
 
-/* Layout System - Improved Grid */
+/* Layout System - IMPROVED */
 .ai-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -342,20 +343,22 @@
   margin: 0 auto;
 }
 
-/* Wellness Interface Grid - Better Spacing */
+/* Wellness Interface Grid - FIXED */
 .voice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   margin: 0 auto;
   max-width: 1280px;
 }
 
-/* Container System - Improved */
+/* Container System - IMPROVED */
 .container {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 @media (min-width: 768px) {
@@ -380,15 +383,6 @@
   text-align: center;
   padding: 6rem 1.5rem 4rem;
   position: relative;
-}
-
-/* Alternative versions */
-.hero-section.subtle {
-  background: var(--gradient-hero-subtle);
-}
-
-.hero-section.solid {
-  background: var(--bg-page);
 }
 
 .hero-content {
@@ -425,9 +419,8 @@
   margin-right: auto;
 }
 
-/* Responsive Design - Improved */
+/* Responsive Design - IMPROVED */
 @media (min-width: 768px) and (max-width: 1279px) {
-  /* Tablet */
   .voice-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
@@ -440,7 +433,6 @@
 }
 
 @media (min-width: 1280px) {
-  /* Desktop */
   .voice-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
@@ -453,26 +445,9 @@
 }
 
 @media (max-width: 767px) {
-  /* Mobile - Better Spacing */
   .hero-section {
     padding: 5rem 1rem 3rem;
     min-height: 90vh;
-  }
-  
-  .voice-card {
-    padding: 1.25rem;
-    min-height: 180px;
-  }
-  
-  .btn-primary,
-  .btn-secondary {
-    width: 100%;
-    min-height: 3rem;
-    padding: 1rem 1.5rem;
-  }
-  
-  .header-nav {
-    padding: 0 1rem;
   }
   
   .voice-grid {
@@ -512,21 +487,6 @@
   transform: scale(0.97);
 }
 
-/* Spacing System - Better Organization */
-.space-xs { margin: 0.5rem; }
-.space-sm { margin: 1rem; }
-.space-md { margin: 1.5rem; }
-.space-lg { margin: 2rem; }
-.space-xl { margin: 3rem; }
-.space-2xl { margin: 5rem; }
-
-.pad-xs { padding: 0.5rem; }
-.pad-sm { padding: 1rem; }
-.pad-md { padding: 1.5rem; }
-.pad-lg { padding: 2rem; }
-.pad-xl { padding: 3rem; }
-.pad-2xl { padding: 5rem; }
-
 /* Form Improvements */
 input:focus, textarea:focus, select:focus {
   border-color: var(--border-input-focus) !important;
@@ -541,12 +501,18 @@ input:focus, textarea:focus, select:focus {
   overflow-wrap: break-word;
 }
 
-/* Improved Button Spacing */
-.btn-primary, .btn-secondary, .btn-tag {
-  margin: 0.25rem;
-}
-
 /* Better section spacing */
 section {
   scroll-margin-top: 100px;
+}
+
+/* Fix overlapping issues */
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure no absolute positioning conflicts in cards */
+.voice-card > * {
+  position: relative;
+  z-index: 1;
 }

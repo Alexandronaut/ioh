@@ -18,43 +18,20 @@ const Header = () => {
     <header className="header-nav">
       <div className="container">
         <div className="flex items-center justify-between h-full">
-          {/* Logo */}
+          {/* Logo - FIXED */}
           <div className="flex items-center space-x-3">
-            <div className="logo-container">
-              <div className="flex items-center space-x-3">
-                {/* Island Logo SVG - Fixed */}
-                <div className="w-10 h-10 flex-shrink-0">
-                  <svg viewBox="0 0 100 100" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    {/* Mountains representing island */}
-                    <path 
-                      d="M15 70 Q25 50 35 60 Q45 45 55 52 Q65 40 75 50 Q80 55 85 60 L85 75 L15 75 Z" 
-                      fill="#228B22" 
-                      stroke="#1F5F1F" 
-                      strokeWidth="1"
-                    />
-                    {/* Water waves */}
-                    <path 
-                      d="M10 80 Q20 75 30 80 Q40 75 50 80 Q60 75 70 80 Q80 75 90 80" 
-                      stroke="#4682B4" 
-                      strokeWidth="2" 
-                      fill="none"
-                    />
-                    <path 
-                      d="M10 85 Q20 80 30 85 Q40 80 50 85 Q60 80 70 85 Q80 80 90 85" 
-                      stroke="#4682B4" 
-                      strokeWidth="2" 
-                      fill="none"
-                    />
-                  </svg>
-                </div>
-                <div className="flex flex-col">
-                  <h1 className="text-lg md:text-xl font-semibold" style={{ color: 'var(--text-primary)' }}>
-                    Island of Health
-                  </h1>
-                  <span className="text-xs mono-text hidden sm:block" style={{ color: 'var(--text-muted)' }}>
-                    WELLNESS AND DETOX CENTER
-                  </span>
-                </div>
+            <div className="flex items-center space-x-3">
+              {/* Simple Logo Image instead of complex SVG */}
+              <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                <span className="text-white font-bold text-lg">🏝️</span>
+              </div>
+              <div className="flex flex-col">
+                <h1 className="text-lg md:text-xl font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  Island of Health
+                </h1>
+                <span className="text-xs mono-text hidden sm:block" style={{ color: 'var(--text-muted)' }}>
+                  WELLNESS AND DETOX CENTER
+                </span>
               </div>
             </div>
           </div>
