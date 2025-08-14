@@ -2,6 +2,9 @@ import React from "react";
 import "./App.css";
 import { BrowserRouter } from "react-router-dom";
 
+// Import context
+import { LanguageProvider } from './context/LanguageContext';
+
 // Import components
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -18,19 +21,21 @@ import { Toaster } from './components/ui/toaster';
 function App() {
   return (
     <BrowserRouter>
-      <div className="App">
-        <Header />
-        <main>
-          <Hero />
-          <Programs />
-          <About />
-          <Testimonials />
-          <FAQ />
-          <Contact />
-        </main>
-        <Footer />
-        <Toaster />
-      </div>
+      <LanguageProvider>
+        <div className="App">
+          <Header />
+          <main>
+            <Hero />
+            <Programs />
+            <About />
+            <Testimonials />
+            <FAQ />
+            <Contact />
+          </main>
+          <Footer />
+          <Toaster />
+        </div>
+      </LanguageProvider>
     </BrowserRouter>
   );
 }

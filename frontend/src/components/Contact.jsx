@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, Check } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import mockData from '../data/mock';
 
 const Contact = () => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -41,15 +43,30 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20" style={{ background: 'var(--bg-page)' }}>
-      <div className="container">
+    <section 
+      id="contact" 
+      className="py-20 relative"
+      style={{
+        background: `
+          linear-gradient(rgba(255, 249, 242, 0.95), rgba(255, 249, 242, 0.9)),
+          url('https://images.pexels.com/photos/240526/pexels-photo-240526.jpeg')
+        `,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      <div className="container relative z-10">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16">
-            <h2 className="heading-1 mb-4">Contact Island of Health</h2>
+            <div className="flex items-center justify-center space-x-3 mb-4">
+              <Phone size={32} style={{ color: 'var(--accent-blue-400)' }} />
+              <h2 className="heading-1">{t('contactTitle')}</h2>
+              <Phone size={32} style={{ color: 'var(--accent-blue-400)' }} />
+            </div>
             <p className="body-large max-w-3xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
-              Ready to begin your wellness journey? Contact us today for a free consultation 
-              and personalized program recommendation.
+              {t('contactSubtitle')}
             </p>
           </div>
 
@@ -57,66 +74,67 @@ const Contact = () => {
             {/* Contact Information */}
             <div className="space-y-6">
               {/* Primary Contact */}
-              <div className="voice-card accent-purple">
+              <div className="voice-card accent-purple hover-lift">
                 <div className="text-center">
-                  <h3 className="voice-card-title mb-4">Speak with Yuliya Today</h3>
+                  <h3 className="voice-card-title mb-4">{t('speakWithYuliyaToday')}</h3>
                   <a
                     href="tel:305-916-1248"
-                    className="btn-primary text-xl px-8 py-4 mb-4 w-full"
+                    className="btn-primary text-xl px-8 py-4 mb-4 w-full hover-scale"
                   >
                     <Phone size={24} className="mr-3" />
                     {mockData.company.phone}
                   </a>
-                  <p className="caption">Click to call now for immediate assistance</p>
+                  <p className="caption">{t('clickToCall')}</p>
                 </div>
               </div>
 
               {/* Location & Hours */}
-              <div className="voice-card accent-blue">
-                <div className="flex items-start space-x-3 mb-4">
-                  <MapPin size={24} style={{ color: 'var(--accent-blue-400)' }} />
-                  <div>
-                    <h3 className="voice-card-title">Visit Our Center</h3>
-                    <p className="voice-card-description">{mockData.company.address}</p>
+              <div className="voice-card accent-blue hover-lift">
+                <div className="space-y-4">
+                  <div className="flex items-start space-x-3">
+                    <MapPin size={24} style={{ color: 'var(--accent-blue-400)' }} />
+                    <div className="flex-1">
+                      <h3 className="voice-card-title mb-2">{t('visitOurCenter')}</h3>
+                      <p className="voice-card-description">{t('address')}</p>
+                      <p className="voice-card-description">{t('city')}</p>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="flex items-start space-x-3 mt-4">
-                  <Clock size={24} style={{ color: 'var(--accent-blue-400)' }} />
-                  <div>
-                    <h3 className="voice-card-title">Hours</h3>
-                    <p className="voice-card-description">{mockData.company.hours}</p>
+                  
+                  <div className="flex items-start space-x-3">
+                    <Clock size={24} style={{ color: 'var(--accent-blue-400)' }} />
+                    <div className="flex-1">
+                      <h3 className="voice-card-title mb-2">{t('hours')}</h3>
+                      <p className="voice-card-description">{t('hoursText')}</p>
+                    </div>
                   </div>
-                </div>
 
-                {/* Google Maps Link */}
-                <div className="mt-4">
+                  {/* Google Maps Link */}
                   <a
                     href="https://maps.google.com?q=440+S+Federal+Highway+Unit+201+Deerfield+Beach+FL"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary w-full text-center"
+                    className="btn-secondary w-full text-center hover-scale"
                   >
                     <MapPin size={16} className="mr-2" />
-                    Get Directions
+                    {t('getDirections')}
                   </a>
                 </div>
               </div>
 
               {/* Transportation Info */}
-              <div className="voice-card accent-green">
-                <h3 className="voice-card-title mb-4">Transportation & Accommodations</h3>
+              <div className="voice-card accent-green hover-lift">
+                <h3 className="voice-card-title mb-4">{t('transportationAccommodations')}</h3>
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 rounded-full mt-2" style={{ background: 'var(--accent-green-400)' }}></div>
+                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
                     <p className="body-small">Airport transportation included with retreat packages</p>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 rounded-full mt-2" style={{ background: 'var(--accent-green-400)' }}></div>
+                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
                     <p className="body-small">Oceanview accommodations near hotel and beach</p>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 rounded-full mt-2" style={{ background: 'var(--accent-green-400)' }}></div>
+                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
                     <p className="body-small">Private transportation available for additional cost</p>
                   </div>
                 </div>
@@ -124,15 +142,15 @@ const Contact = () => {
             </div>
 
             {/* Contact Form */}
-            <div className="voice-card">
-              <h3 className="voice-card-title mb-6">Request Your Free Consultation</h3>
+            <div className="voice-card hover-lift">
+              <h3 className="voice-card-title mb-6">{t('requestConsultation')}</h3>
               
               {!isSubmitted ? (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                        Full Name *
+                        {t('fullName')} *
                       </label>
                       <input
                         type="text"
@@ -140,10 +158,11 @@ const Contact = () => {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 rounded-lg border transition-colors"
+                        className="w-full px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50"
                         style={{ 
                           borderColor: 'var(--border-input)',
-                          background: 'var(--bg-card)' 
+                          background: 'var(--bg-card)',
+                          focusRingColor: 'var(--accent-blue-400)'
                         }}
                         placeholder="Enter your name"
                       />
@@ -151,7 +170,7 @@ const Contact = () => {
                     
                     <div>
                       <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                        Phone Number *
+                        {t('phoneNumber')} *
                       </label>
                       <input
                         type="tel"
@@ -159,10 +178,11 @@ const Contact = () => {
                         value={formData.phone}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 rounded-lg border transition-colors"
+                        className="w-full px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50"
                         style={{ 
                           borderColor: 'var(--border-input)',
-                          background: 'var(--bg-card)' 
+                          background: 'var(--bg-card)',
+                          focusRingColor: 'var(--accent-blue-400)'
                         }}
                         placeholder="(305) 000-0000"
                       />
@@ -171,7 +191,7 @@ const Contact = () => {
 
                   <div>
                     <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                      Email Address *
+                      {t('emailAddress')} *
                     </label>
                     <input
                       type="email"
@@ -179,10 +199,11 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 rounded-lg border transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50"
                       style={{ 
                         borderColor: 'var(--border-input)',
-                        background: 'var(--bg-card)' 
+                        background: 'var(--bg-card)',
+                        focusRingColor: 'var(--accent-blue-400)'
                       }}
                       placeholder="your@email.com"
                     />
@@ -190,19 +211,20 @@ const Contact = () => {
 
                   <div>
                     <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                      Program Interest
+                      {t('programInterest')}
                     </label>
                     <select
                       name="program"
                       value={formData.program}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-lg border transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50"
                       style={{ 
                         borderColor: 'var(--border-input)',
-                        background: 'var(--bg-card)' 
+                        background: 'var(--bg-card)',
+                        focusRingColor: 'var(--accent-blue-400)'
                       }}
                     >
-                      <option value="">Select a program</option>
+                      <option value="">{t('selectProgram')}</option>
                       <option value="7-night">7 Night Wellness Retreat</option>
                       <option value="9-night">9 Night Wellness Retreat</option>
                       <option value="14-night">14 Night Wellness Retreat</option>
@@ -216,38 +238,38 @@ const Contact = () => {
 
                   <div>
                     <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                      Message
+                      {t('message')}
                     </label>
                     <textarea
                       name="message"
                       value={formData.message}
                       onChange={handleInputChange}
                       rows="4"
-                      className="w-full px-4 py-3 rounded-lg border transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-lg border transition-colors resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50"
                       style={{ 
                         borderColor: 'var(--border-input)',
-                        background: 'var(--bg-card)' 
+                        background: 'var(--bg-card)',
+                        focusRingColor: 'var(--accent-blue-400)'
                       }}
-                      placeholder="Tell us about your health goals and any specific conditions or concerns..."
+                      placeholder={t('messagePlaceholder')}
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
-                    className="btn-primary w-full py-4 text-lg"
+                    className="btn-primary w-full py-4 text-lg hover-scale"
                   >
                     <Send size={18} className="mr-2" />
-                    Send Consultation Request
+                    {t('sendRequest')}
                   </button>
                 </form>
               ) : (
                 <div className="text-center py-8">
                   <div className="voice-card accent-green max-w-md mx-auto">
                     <Check size={48} className="mx-auto mb-4" style={{ color: 'var(--accent-green-400)' }} />
-                    <h4 className="voice-card-title mb-2">Thank You!</h4>
+                    <h4 className="voice-card-title mb-2">{t('thankYou')}</h4>
                     <p className="voice-card-description">
-                      Your consultation request has been sent. Yuliya will contact you within 24 hours 
-                      to discuss your wellness goals.
+                      {t('thankYouDesc')}
                     </p>
                   </div>
                 </div>
