@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Clock, Users, Heart, Sparkles, Crown } from 'lucide-react';
+import { Phone, Clock, Users, Heart, Sparkles, Crown, Star } from 'lucide-react';
 import mockData from '../data/mock';
 
 const Programs = () => {
@@ -13,11 +13,27 @@ const Programs = () => {
   };
 
   return (
-    <section id="programs" className="py-20" style={{ background: 'var(--bg-section)' }}>
-      <div className="container">
+    <section 
+      id="programs" 
+      className="py-20 relative"
+      style={{
+        background: `
+          linear-gradient(rgba(255, 244, 232, 0.9), rgba(255, 244, 232, 0.8)),
+          url('https://images.unsplash.com/photo-1551918120-9739cb430c6d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjByZXNvcnR8ZW58MHx8fHwxNzU1MTMyMzE5fDA&ixlib=rb-4.1.0&q=85')
+        `,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      <div className="container relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="heading-1 mb-4">Wellness Retreat Programs</h2>
+          <div className="flex items-center justify-center space-x-3 mb-4">
+            <Star size={32} style={{ color: 'var(--accent-purple-400)' }} />
+            <h2 className="heading-1">Wellness Retreat Programs</h2>
+            <Star size={32} style={{ color: 'var(--accent-purple-400)' }} />
+          </div>
           <p className="body-large max-w-3xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
             Choose from our signature retreat experiences, each designed to provide comprehensive healing 
             in a luxury oceanview setting with personalized treatment protocols.
@@ -28,25 +44,25 @@ const Programs = () => {
         <div className="flex flex-wrap justify-center gap-4 mb-12">
           <button
             onClick={() => setActiveTab('retreats')}
-            className={`btn-tag ${activeTab === 'retreats' ? 'active' : ''}`}
+            className={`btn-tag ${activeTab === 'retreats' ? 'active' : ''} hover-scale`}
           >
             Signature Retreats
           </button>
           <button
             onClick={() => setActiveTab('medical')}
-            className={`btn-tag ${activeTab === 'medical' ? 'active' : ''}`}
+            className={`btn-tag ${activeTab === 'medical' ? 'active' : ''} hover-scale`}
           >
             Medical Programs
           </button>
           <button
             onClick={() => setActiveTab('beauty')}
-            className={`btn-tag ${activeTab === 'beauty' ? 'active' : ''}`}
+            className={`btn-tag ${activeTab === 'beauty' ? 'active' : ''} hover-scale`}
           >
             Women's Beauty
           </button>
           <button
             onClick={() => setActiveTab('couples')}
-            className={`btn-tag ${activeTab === 'couples' ? 'active' : ''}`}
+            className={`btn-tag ${activeTab === 'couples' ? 'active' : ''} hover-scale`}
           >
             Couples Programs
           </button>
@@ -58,7 +74,14 @@ const Programs = () => {
             {mockData.retreatPrograms.map((program) => (
               <div 
                 key={program.id} 
-                className={`voice-card ${program.popular ? 'accent-purple' : 'accent-blue'} relative`}
+                className={`voice-card ${program.popular ? 'accent-purple' : 'accent-blue'} relative hover-lift`}
+                style={{
+                  backgroundImage: program.popular 
+                    ? `linear-gradient(rgba(249, 232, 250, 0.95), rgba(249, 232, 250, 0.9)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjByZXNvcnR8ZW58MHx8fHwxNzU1MTMyMzE5fDA&ixlib=rb-4.1.0&q=85')`
+                    : `linear-gradient(rgba(228, 237, 248, 0.95), rgba(228, 237, 248, 0.9)), url('https://images.unsplash.com/photo-1549294413-26f195200c16?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjByZXNvcnR8ZW58MHx8fHwxNzU1MTMyMzE5fDA&ixlib=rb-4.1.0&q=85')`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
               >
                 {program.popular && (
                   <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
@@ -111,14 +134,14 @@ const Programs = () => {
                   <div className="flex flex-col sm:flex-row gap-2">
                     <a
                       href="tel:305-916-1248"
-                      className="btn-primary flex-1 text-center"
+                      className="btn-primary flex-1 text-center hover-scale"
                     >
                       <Phone size={14} className="mr-2" />
                       Call for Details
                     </a>
                     <button 
                       onClick={scrollToContact}
-                      className="btn-secondary flex-1"
+                      className="btn-secondary flex-1 hover-scale"
                     >
                       Get Quote
                     </button>
@@ -133,7 +156,18 @@ const Programs = () => {
         {activeTab === 'medical' && (
           <div className="voice-grid">
             {mockData.specializedPrograms[0].programs.map((program, index) => (
-              <div key={index} className="voice-card accent-green">
+              <div 
+                key={index} 
+                className="voice-card accent-green hover-lift"
+                style={{
+                  backgroundImage: `
+                    linear-gradient(rgba(184, 209, 186, 0.95), rgba(184, 209, 186, 0.9)),
+                    url('https://images.pexels.com/photos/33405520/pexels-photo-33405520.jpeg')
+                  `,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+              >
                 <div className="flex items-start space-x-3 mb-4">
                   <Heart size={24} style={{ color: 'var(--accent-green-400)' }} />
                   <div>
@@ -156,14 +190,14 @@ const Programs = () => {
                 <div className="flex flex-col sm:flex-row gap-2 mt-auto">
                   <a
                     href="tel:305-916-1248"
-                    className="btn-primary flex-1 text-center"
+                    className="btn-primary flex-1 text-center hover-scale"
                   >
                     <Phone size={14} className="mr-2" />
                     Consult Now
                   </a>
                   <button 
                     onClick={scrollToContact}
-                    className="btn-secondary flex-1"
+                    className="btn-secondary flex-1 hover-scale"
                   >
                     Learn More
                   </button>
@@ -177,7 +211,18 @@ const Programs = () => {
         {activeTab === 'beauty' && (
           <div className="voice-grid">
             {mockData.specializedPrograms[1].programs.map((program, index) => (
-              <div key={index} className="voice-card accent-pink">
+              <div 
+                key={index} 
+                className="voice-card accent-pink hover-lift"
+                style={{
+                  backgroundImage: `
+                    linear-gradient(rgba(252, 201, 199, 0.95), rgba(252, 201, 199, 0.9)),
+                    url('https://images.pexels.com/photos/6620882/pexels-photo-6620882.jpeg')
+                  `,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+              >
                 <div className="flex items-start space-x-3 mb-4">
                   <Sparkles size={24} style={{ color: 'var(--accent-purple-400)' }} />
                   <div>
@@ -200,14 +245,14 @@ const Programs = () => {
                 <div className="flex flex-col sm:flex-row gap-2 mt-auto">
                   <a
                     href="tel:305-916-1248"
-                    className="btn-primary flex-1 text-center"
+                    className="btn-primary flex-1 text-center hover-scale"
                   >
                     <Phone size={14} className="mr-2" />
                     Book Beauty Retreat
                   </a>
                   <button 
                     onClick={scrollToContact}
-                    className="btn-secondary flex-1"
+                    className="btn-secondary flex-1 hover-scale"
                   >
                     Get Info
                   </button>
@@ -221,7 +266,18 @@ const Programs = () => {
         {activeTab === 'couples' && (
           <div className="voice-grid">
             {mockData.specializedPrograms[2].programs.map((program, index) => (
-              <div key={index} className="voice-card accent-orange">
+              <div 
+                key={index} 
+                className="voice-card accent-orange hover-lift"
+                style={{
+                  backgroundImage: `
+                    linear-gradient(rgba(254, 239, 220, 0.95), rgba(254, 239, 220, 0.9)),
+                    url('https://images.unsplash.com/photo-1561501900-3701fa6a0864?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjByZXNvcnR8ZW58MHx8fHwxNzU1MTMyMzE5fDA&ixlib=rb-4.1.0&q=85')
+                  `,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+              >
                 <div className="flex items-start space-x-3 mb-4">
                   <Users size={24} style={{ color: 'var(--accent-orange-400)' }} />
                   <div>
@@ -244,14 +300,14 @@ const Programs = () => {
                 <div className="flex flex-col sm:flex-row gap-2 mt-auto">
                   <a
                     href="tel:305-916-1248"
-                    className="btn-primary flex-1 text-center"
+                    className="btn-primary flex-1 text-center hover-scale"
                   >
                     <Phone size={14} className="mr-2" />
                     Book Couples Retreat
                   </a>
                   <button 
                     onClick={scrollToContact}
-                    className="btn-secondary flex-1"
+                    className="btn-secondary flex-1 hover-scale"
                   >
                     Learn More
                   </button>
@@ -263,7 +319,17 @@ const Programs = () => {
 
         {/* Call to Action */}
         <div className="text-center mt-16">
-          <div className="voice-card accent-grey-200 max-w-2xl mx-auto">
+          <div 
+            className="voice-card accent-grey-200 max-w-2xl mx-auto hover-lift"
+            style={{
+              backgroundImage: `
+                linear-gradient(rgba(233, 225, 225, 0.95), rgba(233, 225, 225, 0.9)),
+                url('https://images.unsplash.com/photo-1672841828271-54340a6fbcd3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHx0cm9waWNhbCUyMGlzbGFuZHxlbnwwfHx8fDE3NTUxMjMyMTN8MA&ixlib=rb-4.1.0&q=85')
+              `,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center'
+            }}
+          >
             <h3 className="voice-card-title mb-4">Ready to Begin Your Wellness Journey?</h3>
             <p className="voice-card-description mb-6">
               Speak directly with Yuliya to design your personalized retreat experience. 
@@ -272,14 +338,14 @@ const Programs = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="tel:305-916-1248"
-                className="btn-primary px-8 py-3"
+                className="btn-primary px-8 py-3 hover-scale"
               >
                 <Phone size={18} className="mr-2" />
                 Call 305-916-1248 Now
               </a>
               <button 
                 onClick={scrollToContact}
-                className="btn-secondary px-6 py-3"
+                className="btn-secondary px-6 py-3 hover-scale"
               >
                 Schedule Consultation
               </button>
