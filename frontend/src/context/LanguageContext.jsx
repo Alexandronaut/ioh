@@ -10,253 +10,179 @@ export const useLanguage = () => {
   return context;
 };
 
+// Complete translations - English and Russian
+const translations = {
+  en: {
+    // Navigation
+    home: "Home",
+    programs: "Programs", 
+    aboutYuliya: "About Yuliya",
+    testimonials: "Testimonials",
+    contact: "Contact",
+    
+    // Hero Section
+    luxuryWellness: "LUXURY WELLNESS RETREATS IN PARADISE",
+    transformHealth: "Transform Your Health in Paradise",
+    personalizedHealing: "Personalized healing programs with oceanview accommodations, gourmet meals, and 5 daily treatments. Experience bio-resonance testing and nutritionist-selected therapies in beautiful Deerfield Beach.",
+    callNow: "CALL NOW: 305-916-1248",
+    viewPrograms: "VIEW RETREAT PROGRAMS", 
+    speakWithYuliya: "SPEAK WITH YULIYA - FREE CONSULTATION",
+    
+    // Programs Section
+    programsTitle: "Wellness Retreat Programs",
+    programsSubtitle: "Choose from our signature retreat experiences, each designed to provide comprehensive healing in a luxury oceanview setting with personalized treatment protocols.",
+    signatureRetreats: "SIGNATURE RETREATS",
+    medicalPrograms: "MEDICAL PROGRAMS", 
+    individualTreatments: "INDIVIDUAL TREATMENTS",
+    whatsIncluded: "What's Included:",
+    mostPopular: "MOST POPULAR",
+    callForDetails: "CALL FOR DETAILS",
+    getQuote: "GET QUOTE",
+    consultNow: "CONSULT NOW",
+    learnMore: "LEARN MORE",
+    bookBeautyRetreat: "BOOK BEAUTY RETREAT",
+    getInfo: "GET INFO",
+    bookCouplesRetreat: "BOOK COUPLES RETREAT",
+    readyToBegin: "Ready to Begin Your Wellness Journey?",
+    readyToBeginDesc: "Speak directly with Yuliya to design your personalized retreat experience. Free consultation to discuss your health goals and program options.",
+    callNowBtn: "CALL NOW: 305-916-1248",
+    scheduleConsultation: "SCHEDULE CONSULTATION",
+    
+    // About Section
+    aboutTitle: "Meet Yuliya Leshchinskaya",
+    aboutSubtitle: "Lead Wellness Specialist & Founder of Island of Health",
+    personalApproach: "Personal Approach to Wellness",
+    healingPhilosophy: "Our Healing Philosophy", 
+    areasOfExpertise: "Areas of Expertise",
+    medicalConditions: "Medical Conditions",
+    wellnessPrograms: "Wellness Programs",
+    clientsTransformed: "Clients Transformed",
+    yearsExperience: "Years Experience", 
+    readyToDiscuss: "Ready to discuss your wellness goals?",
+    freeConsultation: "FREE CONSULTATION",
+    
+    // Individual Treatments
+    individualTreatmentsTitle: "Individual Treatments & Services",
+    individualTreatmentsSubtitle: "Professional wellness treatments available as standalone services or as part of comprehensive programs.",
+    
+    // Testimonials Section
+    testimonialsTitle: "Client Success Stories",
+    testimonialsSubtitle: "Real results from real people who transformed their health at Island of Health",
+    
+    // Contact Section
+    contactTitle: "Contact & Location",
+    contactSubtitle: "Visit us in beautiful Deerfield Beach, Florida for your wellness transformation",
+    getInTouch: "Get in Touch",
+    visitUs: "Visit Us",
+    ourHours: "Our Hours",
+    howToReach: "How to Reach Us",
+    sendMessage: "Send Message",
+    yourName: "Your Name",
+    yourEmail: "Your Email", 
+    yourPhone: "Your Phone",
+    selectProgram: "Select Program",
+    yourMessage: "Your Message",
+    send: "SEND",
+    
+    // FAQ
+    faqTitle: "Frequently Asked Questions",
+    faqSubtitle: "Common questions about our treatments and programs"
+  },
+  
+  ru: {
+    // Navigation
+    home: "Главная",
+    programs: "Программы",
+    aboutYuliya: "О Юлии", 
+    testimonials: "Отзывы",
+    contact: "Контакты",
+    
+    // Hero Section
+    luxuryWellness: "РОСКОШНЫЕ ОЗДОРОВИТЕЛЬНЫЕ РЕТРИТЫ В РАЮ",
+    transformHealth: "Преобразите Свое Здоровье в Раю",
+    personalizedHealing: "Персонализированные программы исцеления с проживанием с видом на океан, изысканными блюдами и 5 ежедневными процедурами. Пройдите биорезонансное тестирование и терапию, подобранную нутрициологом, в прекрасном Дирфилд-Бич.",
+    callNow: "ЗВОНИТЕ СЕЙЧАС: 305-916-1248", 
+    viewPrograms: "ПОСМОТРЕТЬ ПРОГРАММЫ РЕТРИТОВ",
+    speakWithYuliya: "ПОГОВОРИТЕ С ЮЛИЕЙ - БЕСПЛАТНАЯ КОНСУЛЬТАЦИЯ",
+    
+    // Programs Section
+    programsTitle: "Программы Оздоровительных Ретритов",
+    programsSubtitle: "Выберите из наших фирменных ретритов, каждый из которых разработан для обеспечения комплексного исцеления в роскошной обстановке с видом на океан и персонализированными протоколами лечения.",
+    signatureRetreats: "ФИРМЕННЫЕ РЕТРИТЫ",
+    medicalPrograms: "МЕДИЦИНСКИЕ ПРОГРАММЫ",
+    individualTreatments: "ИНДИВИДУАЛЬНЫЕ ПРОЦЕДУРЫ", 
+    whatsIncluded: "Что входит:",
+    mostPopular: "САМЫЙ ПОПУЛЯРНЫЙ",
+    callForDetails: "ЗВОНИТЕ ЗА ПОДРОБНОСТЯМИ",
+    getQuote: "ПОЛУЧИТЬ ПРЕДЛОЖЕНИЕ",
+    consultNow: "КОНСУЛЬТАЦИЯ СЕЙЧАС",
+    learnMore: "УЗНАТЬ БОЛЬШЕ",
+    bookBeautyRetreat: "ЗАБРОНИРОВАТЬ BEAUTY РЕТРИТ",
+    getInfo: "ПОЛУЧИТЬ ИНФОРМАЦИЮ", 
+    bookCouplesRetreat: "ЗАБРОНИРОВАТЬ ПАРНЫЙ РЕТРИТ",
+    readyToBegin: "Готовы Начать Ваше Путешествие к Здоровью?",
+    readyToBeginDesc: "Поговорите напрямую с Юлией, чтобы создать персонализированный опыт ретрита. Бесплатная консультация для обсуждения ваших целей здоровья и вариантов программ.",
+    callNowBtn: "ЗВОНИТЕ СЕЙЧАС: 305-916-1248",
+    scheduleConsultation: "ЗАПЛАНИРОВАТЬ КОНСУЛЬТАЦИЮ",
+    
+    // About Section
+    aboutTitle: "Познакомьтесь с Юлией Лещинской",
+    aboutSubtitle: "Ведущий Специалист по Оздоровлению и Основатель Острова Здоровья",
+    personalApproach: "Персональный Подход к Оздоровлению",
+    healingPhilosophy: "Наша Философия Исцеления",
+    areasOfExpertise: "Области Экспертизы", 
+    medicalConditions: "Медицинские Состояния",
+    wellnessPrograms: "Программы Оздоровления",
+    clientsTransformed: "Клиентов Преображено",
+    yearsExperience: "Лет Опыта",
+    readyToDiscuss: "Готовы обсудить ваши цели оздоровления?",
+    freeConsultation: "БЕСПЛАТНАЯ КОНСУЛЬТАЦИЯ",
+    
+    // Individual Treatments  
+    individualTreatmentsTitle: "Индивидуальные Процедуры и Услуги",
+    individualTreatmentsSubtitle: "Профессиональные оздоровительные процедуры доступны как отдельные услуги или как часть комплексных программ.",
+    
+    // Testimonials Section
+    testimonialsTitle: "Истории Успеха Клиентов",
+    testimonialsSubtitle: "Реальные результаты от реальных людей, которые преобразили свое здоровье в Острове Здоровья",
+    
+    // Contact Section
+    contactTitle: "Контакты и Расположение", 
+    contactSubtitle: "Посетите нас в прекрасном Дирфилд-Бич, Флорида, для вашего оздоровительного преображения",
+    getInTouch: "Связаться с Нами",
+    visitUs: "Посетите Нас",
+    ourHours: "Часы Работы",
+    howToReach: "Как Добраться",
+    sendMessage: "Отправить Сообщение",
+    yourName: "Ваше Имя",
+    yourEmail: "Ваш Email",
+    yourPhone: "Ваш Телефон",
+    selectProgram: "Выберите Программу", 
+    yourMessage: "Ваше Сообщение",
+    send: "ОТПРАВИТЬ",
+    
+    // FAQ
+    faqTitle: "Часто Задаваемые Вопросы",
+    faqSubtitle: "Общие вопросы о наших процедурах и программах"
+  }
+};
+
 export const LanguageProvider = ({ children }) => {
-  const [currentLanguage, setCurrentLanguage] = useState('en');
+  const [language, setLanguage] = useState('en');
 
   const toggleLanguage = () => {
-    setCurrentLanguage(prev => prev === 'en' ? 'ru' : 'en');
-  };
-
-  const translations = {
-    en: {
-      // Header
-      home: "Home",
-      programs: "Programs",
-      about: "About Yuliya",
-      testimonials: "Testimonials",
-      contact: "Contact",
-      callNow: "305-916-1248",
-      
-      // Hero Section
-      badge: "Luxury Wellness Retreats in Paradise",
-      headline: "Transform Your Health in Paradise",
-      subtitle: "Personalized healing programs with oceanview accommodations, gourmet meals, and 5 daily treatments. Experience bio-resonance testing and nutritionist-selected therapies in beautiful Deerfield Beach.",
-      callNowBtn: "Call Now: 305-916-1248",
-      viewPrograms: "View Retreat Programs",
-      consultation: "Speak with Yuliya - Free Consultation",
-      oceanview: "Oceanview Accommodations",
-      oceanviewDesc: "Luxury beachside lodging with beautiful ocean views for the ultimate retreat experience",
-      treatments: "5 Daily Treatments",
-      treatmentsDesc: "Personalized therapies selected by our nutritionist after comprehensive bio-resonance testing",
-      meals: "Gourmet Wellness Meals",
-      mealsDesc: "Homemade lunch and dinner daily, plus oxygen cocktails and green detox drinks",
-      location: "Deerfield Beach, Florida • Open 7 Days • 10 AM to Last Client",
-      
-      // Programs Section
-      programsTitle: "Wellness Retreat Programs",
-      programsSubtitle: "Choose from our signature retreat experiences, each designed to provide comprehensive healing in a luxury oceanview setting with personalized treatment protocols.",
-      signatureRetreats: "Signature Retreats",
-      medicalPrograms: "Medical Programs",
-      womensBeauty: "Women's Beauty",
-      couplesPrograms: "Couples Programs",
-      mostPopular: "Most Popular",
-      whatsIncluded: "What's Included:",
-      callForDetails: "Call for Details",
-      getQuote: "Get Quote",
-      consultNow: "Consult Now",
-      learnMore: "Learn More",
-      bookBeautyRetreat: "Book Beauty Retreat",
-      getInfo: "Get Info",
-      bookCouplesRetreat: "Book Couples Retreat",
-      readyToBegin: "Ready to Begin Your Wellness Journey?",
-      readyToBeginDesc: "Speak directly with Yuliya to design your personalized retreat experience. Free consultation to discuss your health goals and program options.",
-      scheduleConsultation: "Schedule Consultation",
-      
-      // About Section
-      aboutTitle: "Meet Yuliya Leshchinskaya",
-      aboutSubtitle: "Lead Wellness Specialist & Founder of Island of Health",
-      personalApproach: "Personal Approach to Wellness",
-      healingPhilosophy: "Our Healing Philosophy",
-      areasOfExpertise: "Areas of Expertise",
-      medicalConditions: "Medical Conditions:",
-      wellnessPrograms: "Wellness Programs:",
-      readyToDiscuss: "Ready to discuss your personalized wellness plan?",
-      speakWithYuliya: "Speak with Yuliya",
-      freeConsultation: "Free Consultation",
-      clientsTransformed: "Clients Transformed",
-      yearsExperience: "Years Experience",
-      
-      // Testimonials
-      testimonialsTitle: "Client Success Stories",
-      testimonialsSubtitle: "Real transformations from clients who have experienced our personalized wellness retreats. Their healing journeys inspire us every day.",
-      clientSatisfaction: "Client Satisfaction",
-      clientSatisfactionDesc: "Clients report significant improvement in their health and wellbeing",
-      avgClientRelationship: "Average Client Relationship",
-      avgClientRelationshipDesc: "Many clients return annually for maintenance and optimization",
-      supportAvailable: "Support Available",
-      supportAvailableDesc: "Continuous guidance throughout your wellness journey",
-      whyClientsChoose: "Why Clients Choose Island of Health",
-      whyClientsChooseDesc: "What makes our wellness retreats different",
-      readyToStart: "Ready to Start Your Transformation?",
-      readyToStartDesc: "Join hundreds of satisfied clients who have transformed their health and happiness through our personalized wellness retreats. Your journey begins with one call.",
-      startYourJourney: "Start Your Journey",
-      
-      // Contact
-      contactTitle: "Contact Island of Health",
-      contactSubtitle: "Ready to begin your wellness journey? Contact us today for a free consultation and personalized program recommendation.",
-      speakWithYuliyaToday: "Speak with Yuliya Today",
-      clickToCall: "Click to call now for immediate assistance",
-      visitOurCenter: "Visit Our Center",
-      hours: "Hours",
-      getDirections: "Get Directions",
-      transportationAccommodations: "Transportation & Accommodations",
-      requestConsultation: "Request Your Free Consultation",
-      fullName: "Full Name",
-      phoneNumber: "Phone Number",
-      emailAddress: "Email Address",
-      programInterest: "Program Interest",
-      selectProgram: "Select a program",
-      message: "Message",
-      messagePlaceholder: "Tell us about your health goals and any specific conditions or concerns...",
-      sendRequest: "Send Consultation Request",
-      thankYou: "Thank You!",
-      thankYouDesc: "Your consultation request has been sent. Yuliya will contact you within 24 hours to discuss your wellness goals.",
-      
-      // Footer
-      quickLinks: "Quick Links",
-      ourPrograms: "Our Programs",
-      contactUs: "Contact Us",
-      languagesSpoken: "Languages Spoken:",
-      readyToTransform: "Ready to Transform Your Health?",
-      callForConsultation: "Call now for your free consultation and personalized program recommendation",
-      dedicatedToWellness: "Dedicated to your wellness journey.",
-      address: "440 S Federal Highway, Unit 201",
-      city: "Deerfield Beach, Florida",
-      hoursText: "Open 7 days: 10 AM to last client",
-      
-      // FAQ
-      faqTitle: "Frequently Asked Questions",
-      faqSubtitle: "Everything you need to know about our wellness retreats and treatment programs. Can't find your answer? Call us directly at 305-916-1248.",
-      stillHaveQuestions: "Still Have Questions?",
-      stillHaveQuestionsDesc: "Speak directly with Yuliya for detailed answers about programs, treatments, and personalized recommendations for your health goals.",
-      readyToBook: "Ready to Book?",
-      readyToBookDesc: "We recommend booking 2-4 weeks in advance, especially for longer programs and couples retreats. Availability is limited.",
-      whatToPrepare: "What to prepare:"
-    },
-    ru: {
-      // Header
-      home: "Главная",
-      programs: "Программы",
-      about: "О Юлии",
-      testimonials: "Отзывы",
-      contact: "Контакт",
-      callNow: "305-916-1248",
-      
-      // Hero Section
-      badge: "Роскошные оздоровительные курорты в раю",
-      headline: "Преобразите свое здоровье в раю",
-      subtitle: "Персонализированные программы исцеления с размещением с видом на океан, изысканными блюдами и 5 ежедневными процедурами. Испытайте биорезонансное тестирование и выбранные диетологом терапии в прекрасном Дирфилд-Бич.",
-      callNowBtn: "Звоните сейчас: 305-916-1248",
-      viewPrograms: "Посмотреть программы курорта",
-      consultation: "Поговорите с Юлией - Бесплатная консультация",
-      oceanview: "Размещение с видом на океан",
-      oceanviewDesc: "Роскошное размещение на берегу моря с прекрасным видом на океан для идеального отдыха",
-      treatments: "5 ежедневных процедур",
-      treatmentsDesc: "Персонализированные терапии, выбранные нашим диетологом после комплексного биорезонансного тестирования",
-      meals: "Изысканные оздоровительные блюда",
-      mealsDesc: "Домашние обеды и ужины ежедневно, плюс кислородные коктейли и детокс напитки",
-      location: "Дирфилд Бич, Флорида • Открыто 7 дней • 10:00 до последнего клиента",
-      
-      // Programs Section
-      programsTitle: "Программы оздоровительного курорта",
-      programsSubtitle: "Выберите из наших фирменных программ курорта, каждая из которых разработана для обеспечения комплексного исцеления в роскошной обстановке с видом на океан и персонализированными протоколами лечения.",
-      signatureRetreats: "Фирменные курорты",
-      medicalPrograms: "Медицинские программы",
-      womensBeauty: "Женская красота",
-      couplesPrograms: "Программы для пар",
-      mostPopular: "Самые популярные",
-      whatsIncluded: "Что включено:",
-      callForDetails: "Звоните за подробностями",
-      getQuote: "Получить предложение",
-      consultNow: "Консультация сейчас",
-      learnMore: "Узнать больше",
-      bookBeautyRetreat: "Забронировать курорт красоты",
-      getInfo: "Получить информацию",
-      bookCouplesRetreat: "Забронировать курорт для пар",
-      readyToBegin: "Готовы начать свое оздоровительное путешествие?",
-      readyToBeginDesc: "Поговорите напрямую с Юлией, чтобы разработать свой персонализированный опыт курорта. Бесплатная консультация для обсуждения ваших целей здоровья и вариантов программ.",
-      scheduleConsultation: "Запланировать консультацию",
-      
-      // About Section
-      aboutTitle: "Знакомьтесь, Юлия Лещинская",
-      aboutSubtitle: "Ведущий специалист по оздоровлению и основатель Island of Health",
-      personalApproach: "Личный подход к оздоровлению",
-      healingPhilosophy: "Наша философия исцеления",
-      areasOfExpertise: "Области экспертизы",
-      medicalConditions: "Медицинские состояния:",
-      wellnessPrograms: "Оздоровительные программы:",
-      readyToDiscuss: "Готовы обсудить свой персонализированный план оздоровления?",
-      speakWithYuliya: "Поговорить с Юлией",
-      freeConsultation: "Бесплатная консультация",
-      clientsTransformed: "Клиентов преобразовано",
-      yearsExperience: "Лет опыта",
-      
-      // Testimonials
-      testimonialsTitle: "Истории успеха клиентов",
-      testimonialsSubtitle: "Реальные трансформации клиентов, которые испытали наши персонализированные оздоровительные курорты. Их пути исцеления вдохновляют нас каждый день.",
-      clientSatisfaction: "Удовлетворенность клиентов",
-      clientSatisfactionDesc: "Клиенты сообщают о значительном улучшении своего здоровья и благополучия",
-      avgClientRelationship: "Средние отношения с клиентами",
-      avgClientRelationshipDesc: "Многие клиенты возвращаются ежегодно для поддержания и оптимизации",
-      supportAvailable: "Поддержка доступна",
-      supportAvailableDesc: "Непрерывное руководство на протяжении всего вашего оздоровительного путешествия",
-      whyClientsChoose: "Почему клиенты выбирают Island of Health",
-      whyClientsChooseDesc: "Что делает наши оздоровительные курорты особенными",
-      readyToStart: "Готовы начать свою трансформацию?",
-      readyToStartDesc: "Присоединяйтесь к сотням довольных клиентов, которые трансформировали свое здоровье и счастье через наши персонализированные оздоровительные курорты. Ваше путешествие начинается с одного звонка.",
-      startYourJourney: "Начать свое путешествие",
-      
-      // Contact
-      contactTitle: "Связаться с Island of Health",
-      contactSubtitle: "Готовы начать свое оздоровительное путешествие? Свяжитесь с нами сегодня для бесплатной консультации и персонализированной рекомендации программы.",
-      speakWithYuliyaToday: "Поговорите с Юлией сегодня",
-      clickToCall: "Нажмите, чтобы позвонить сейчас для немедленной помощи",
-      visitOurCenter: "Посетите наш центр",
-      hours: "Часы работы",
-      getDirections: "Получить направления",
-      transportationAccommodations: "Транспорт и размещение",
-      requestConsultation: "Запросить бесплатную консультацию",
-      fullName: "Полное имя",
-      phoneNumber: "Номер телефона",
-      emailAddress: "Email адрес",
-      programInterest: "Интерес к программе",
-      selectProgram: "Выберите программу",
-      message: "Сообщение",
-      messagePlaceholder: "Расскажите нам о ваших целях здоровья и любых конкретных состояниях или проблемах...",
-      sendRequest: "Отправить запрос на консультацию",
-      thankYou: "Спасибо!",
-      thankYouDesc: "Ваш запрос на консультацию был отправлен. Юлия свяжется с вами в течение 24 часов, чтобы обсудить ваши цели оздоровления.",
-      
-      // Footer
-      quickLinks: "Быстрые ссылки",
-      ourPrograms: "Наши программы",
-      contactUs: "Связаться с нами",
-      languagesSpoken: "Языки общения:",
-      readyToTransform: "Готовы трансформировать свое здоровье?",
-      callForConsultation: "Звоните сейчас для бесплатной консультации и персонализированной рекомендации программы",
-      dedicatedToWellness: "Посвящены вашему оздоровительному путешествию.",
-      address: "440 S Federal Highway, Unit 201",
-      city: "Дирфилд Бич, Флорида",
-      hoursText: "Открыто 7 дней: 10:00 до последнего клиента",
-      
-      // FAQ
-      faqTitle: "Часто задаваемые вопросы",
-      faqSubtitle: "Все, что вам нужно знать о наших оздоровительных курортах и программах лечения. Не можете найти свой ответ? Звоните нам напрямую по 305-916-1248.",
-      stillHaveQuestions: "Все еще есть вопросы?",
-      stillHaveQuestionsDesc: "Поговорите напрямую с Юлией для подробных ответов о программах, лечении и персонализированных рекомендациях для ваших целей здоровья.",
-      readyToBook: "Готовы забронировать?",
-      readyToBookDesc: "Мы рекомендуем бронировать за 2-4 недели заранее, особенно для длинных программ и курортов для пар. Доступность ограничена.",
-      whatToPrepare: "Что подготовить:"
-    }
+    setLanguage(prev => prev === 'en' ? 'ru' : 'en');
   };
 
   const t = (key) => {
-    return translations[currentLanguage][key] || key;
+    return translations[language][key] || key;
   };
 
   return (
-    <LanguageContext.Provider value={{ currentLanguage, toggleLanguage, t }}>
+    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
       {children}
     </LanguageContext.Provider>
   );
 };
+
+export default LanguageContext;
