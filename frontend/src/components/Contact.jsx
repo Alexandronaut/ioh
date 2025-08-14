@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, Send, Check } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, Check, Car } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import mockData from '../data/mock';
 
@@ -49,7 +49,7 @@ const Contact = () => {
       style={{
         background: `
           linear-gradient(rgba(255, 249, 242, 0.95), rgba(255, 249, 242, 0.9)),
-          url('https://images.pexels.com/photos/240526/pexels-photo-240526.jpeg')
+          url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAuAEADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAcDBQEGCAL/xAAtEAABAwMCBQMEAwEAAAAAAAABAgMEAAUGEQcSITFBURMiYTKBkaEUI3KxwdH/xAAZAQADAQEBAAAAAAAAAAAAAAAEBQYDAgH/xAApEQABAwMDAwMFAQAAAAAAAAABAgMEAAUREiEGMUETFFFhI4GRobHR/9oADAMBAAIRAxEAPwDqKiiivWPjyL7sn0x3lJWoJSCSSdKWTQC6o5ZWtL4JUBVl0S0KYfKJFzU6tJCWJKWGsB9Q3L4TuLbKQRvVGKEtvNLSTKhOhv8AfxQMqG3qpOmyLwVG6Mh1c5e5eO22+WYbrcdTTaG3fSPdIKUhSVaDo4HurzvL9f5LjKnkXYpjvKIhS0x2Q9uJypZUolZWTa5Dqu8d0/p+xR4oJ8W2wW1qEqElRDe/GjjG4W5sVe8TbNJaYZ0RjMGHeLvdC3nnLzdFpqFPqCGEKdxdGXUWOg5HvrdpU2lNWk9KZNMrM1KnqbdXNPe2keFKz0S02/J4xvb/APj3xZqRGvEg4yNv7G+p2aeZLxnLWZs7dLdHZtV0hXKCdBJ9Yqy8c3I9WjI8kT4FtuNwVyJNuU5WkdOo/k1Uet/H1tbfC5S1dCSKC55YY7ULbS5OfyxE0Mw5BLWbE/fYGvxPDFFUj7n9Ue2dJ5h71uPZurflCpKVKqTyPH5ORMJJOTLj3OClCi3OjMzHlG9w+U3EoX3QTz9x18Oq0Cp4vOkJlPkNSNklKgUp7qvJTJJQCOYcj26KKKKYbYQGY0jLBWJEILpWrWR8vFWqaJHJFhVKBJLRWOoV5S3cBNvGHgqrfJgzYJOhJPy3fNUlZNFFJllhKf7qVKcPJL1X/0i26K8bm9tJvB9wAAzUo9KlZSgGm24k7TP2Sk//9k=')
         `,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
@@ -92,7 +92,7 @@ const Contact = () => {
               <div className="voice-card accent-blue hover-lift">
                 <div className="space-y-4">
                   <div className="flex items-start space-x-3">
-                    <MapPin size={24} style={{ color: 'var(--accent-blue-400)' }} />
+                    <MapPin size={24} className="flex-shrink-0 mt-1" style={{ color: 'var(--accent-blue-400)' }} />
                     <div className="flex-1">
                       <h3 className="voice-card-title mb-2">{t('visitOurCenter')}</h3>
                       <p className="voice-card-description">{t('address')}</p>
@@ -101,7 +101,7 @@ const Contact = () => {
                   </div>
                   
                   <div className="flex items-start space-x-3">
-                    <Clock size={24} style={{ color: 'var(--accent-blue-400)' }} />
+                    <Clock size={24} className="flex-shrink-0 mt-1" style={{ color: 'var(--accent-blue-400)' }} />
                     <div className="flex-1">
                       <h3 className="voice-card-title mb-2">{t('hours')}</h3>
                       <p className="voice-card-description">{t('hoursText')}</p>
@@ -109,33 +109,39 @@ const Contact = () => {
                   </div>
 
                   {/* Google Maps Link */}
-                  <a
-                    href="https://maps.google.com?q=440+S+Federal+Highway+Unit+201+Deerfield+Beach+FL"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary w-full text-center hover-scale"
-                  >
-                    <MapPin size={16} className="mr-2" />
-                    {t('getDirections')}
-                  </a>
+                  <div className="pt-4">
+                    <a
+                      href="https://maps.google.com?q=440+S+Federal+Highway+Unit+201+Deerfield+Beach+FL"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary w-full text-center hover-scale"
+                    >
+                      <MapPin size={16} className="mr-2" />
+                      {t('getDirections')}
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              {/* Transportation Info */}
+              {/* Transportation Info - FIXED LAYOUT */}
               <div className="voice-card accent-green hover-lift">
-                <h3 className="voice-card-title mb-4">{t('transportationAccommodations')}</h3>
+                <div className="flex items-start space-x-3 mb-4">
+                  <Car size={24} className="flex-shrink-0 mt-1" style={{ color: 'var(--accent-green-400)' }} />
+                  <h3 className="voice-card-title flex-1">{t('transportationAccommodations')}</h3>
+                </div>
+                
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
-                    <p className="body-small">Airport transportation included with retreat packages</p>
+                    <p className="body-small flex-1">Airport transportation included with retreat packages</p>
                   </div>
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
-                    <p className="body-small">Oceanview accommodations near hotel and beach</p>
+                    <p className="body-small flex-1">Oceanview accommodations near hotel and beach</p>
                   </div>
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
-                    <p className="body-small">Private transportation available for additional cost</p>
+                    <p className="body-small flex-1">Private transportation available for additional cost</p>
                   </div>
                 </div>
               </div>
