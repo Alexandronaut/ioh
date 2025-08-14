@@ -13,17 +13,14 @@ const About = () => {
     }
   };
 
-  // Yuliya's professional image as base64
-  const yuliayaImage = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAuAEADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABQYCAwQHAP/EAC0QAAIBBAEDAwIGAwAAAAAAAAECAwAEBREGEiETMUEVUWEUMnGBkaGxwdHw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAaEQEBAQEBAQEAAAAAAAAAAAAAAQIREgMx/9oADAMBAAIRAxEAPwDqWq9QGVUdSAOqaOJGBiixmJudLblkBAGz3/6aAl9V+oFVXeMlurGa5iJhluGVWdCFkAA8EefOvbSQAWAI6u+xzKaHjFh+FgkuLNWlWAOkgYjpKsCCwIIPn7v3FaeTctxDjeKa7y2bxFn+qKLpnyCxOlJ0RqsYKyKHdQ3hVX3+4P0pb//Z";
-
   return (
     <section 
       id="about" 
       className="py-20 relative"
       style={{
         background: `
-          linear-gradient(rgba(255, 249, 242, 0.95), rgba(255, 249, 242, 0.9)),
-          url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAuAEADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAcDBQEGCAL/xAAtEAABAwMCBQMEAwEAAAAAAAABAgMEAAUGEQcSITFBURMiYTKBkaEUI3KxwdH/xAAZAQADAQEBAAAAAAAAAAAAAAAEBQYDAgH/xAApEQABAwMDAwMFAQAAAAAAAAABAgMEAAUREiEGMUETFFFhI4GRobHR/9oADAMBAAIRAxEAPwDqKiiivWPjyL7sn0x3lJWoJSCSSdKWTQC6o5ZWtL4JUBVl0S0KYfKJFzU6tJCWJKWGsB9Q3L4TuLbKQRvVGKEtvNLSTKhOhv8AfxQMqG3qpOmyLwVG6Mh1c5e5eO22+WYbrcdTTaG3fSPdIKUhSVaDo4HurzvL9f5LjKnkXYpjvKIhS0x2Q9uJypZUolZWTa5Dqu8d0/p+xR4oJ8W2wW1qEqElRDe/GjjG4W5sVe8TbNJaYZ0RjMGHeLvdC3nnLzdFpqFPqCGEKdxdGXUWOg5HvrdpU2lNWk9KZNMrM1KnqbdXNPe2keFKz0S02/J4xvb/APj3xZqRGvEg4yNv7G+p2aeZLxnLWZs7dLdHZtV0hXKCdBJ9Yqy8c3I9WjI8kT4FtuNwVyJNuU5WkdOo/k1Uet/H1tbfC5S1dCSKC55YY7ULbS5OfyxE0Mw5BLWbE/fYGvxPDFFUj7n9Ue2dJ5h71uPZurflCpKVKqTyPH5ORMJJOTLj3OClCi3OjMzHlG9w+U3EoX3QTz9x18Oq0Cp4vOkJlPkNSNklKgUp7qvJTJJQCOYcj26KKKKYbYQGY0jLBWJEILpWrWR8vFWqaJHJFhVKBJLRWOoV5S3cBNvGHgqrfJgzYJOhJPy3fNUlZNFFJllhKf7qVKcPJL1X/0i26K8bm9tJvB9wAAzUo9KlZSgGm24k7TP2Sk//9k=')
+          linear-gradient(rgba(236, 254, 255, 0.95), rgba(240, 253, 250, 0.9)),
+          url('${mockData.heroImages.secondary}')
         `,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
@@ -32,10 +29,10 @@ const About = () => {
     >
       {/* Decorative Elements */}
       <div className="absolute top-10 right-10 opacity-20">
-        <Leaf size={60} style={{ color: 'var(--accent-green-400)' }} />
+        <Leaf size={60} className="text-emerald-400" />
       </div>
       <div className="absolute bottom-10 left-10 opacity-20">
-        <Waves size={80} style={{ color: 'var(--accent-blue-400)' }} />
+        <Waves size={80} className="text-teal-400" />
       </div>
 
       <div className="container relative z-10">
@@ -43,11 +40,11 @@ const About = () => {
           {/* Section Header */}
           <div className="text-center mb-16">
             <div className="flex items-center justify-center space-x-3 mb-4">
-              <Heart size={32} style={{ color: 'var(--accent-purple-400)' }} />
-              <h2 className="heading-1">{t('aboutTitle')}</h2>
-              <Heart size={32} style={{ color: 'var(--accent-purple-400)' }} />
+              <Heart size={32} className="text-teal-500" />
+              <h2 className="heading-1 gradient-text">{t('aboutTitle')}</h2>
+              <Heart size={32} className="text-teal-500" />
             </div>
-            <p className="body-large max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
+            <p className="body-large max-w-2xl mx-auto text-gray-600">
               {t('aboutSubtitle')}
             </p>
           </div>
@@ -56,11 +53,11 @@ const About = () => {
             {/* Founder Image and Credentials */}
             <div className="space-y-6">
               <div 
-                className="voice-card accent-purple hover-lift relative overflow-hidden"
+                className="voice-card accent-teal hover-lift relative overflow-hidden"
                 style={{
                   backgroundImage: `
-                    linear-gradient(rgba(249, 232, 250, 0.1), rgba(249, 232, 250, 0.05)),
-                    url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAuAEADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABQYCAwQHAP/EAC0QAAIBBAEDAwIGAwAAAAAAAAECAwAEBREGEiETMUEVUWEUMnGBkaGxwdHw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAaEQEBAQEBAQEAAAAAAAAAAAAAAQIREgMx/9oADAMBAAIRAxEAPwDqWq9QGVUdSAOqaOJGBiixmJudLblkBAGz3/6aAl9V+oFVXeMlurGa5iJhluGVWdCFkAA8EefOvbSQAWAI6u+xzKaHjFh+FgkuLNWlWAOkgYjpKsCCwIIPn7v3FaeTctxDjeKa7y2bxFn+qKLpnyCxOlJ0RqsYKyKHdQ3hVX3+4P0pb//Z')
+                    linear-gradient(rgba(240, 253, 250, 0.1), rgba(240, 253, 250, 0.05)),
+                    url('${mockData.heroImages.luxury}')
                   `,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center'
@@ -68,19 +65,23 @@ const About = () => {
               >
                 <div className="relative z-10">
                   <img
-                    src={yuliayaImage}
+                    src={mockData.founder.image}
                     alt={mockData.founder.name}
                     className="w-full h-80 object-cover rounded-lg mb-6 shadow-lg"
+                    onError={(e) => {
+                      console.log('Image failed to load:', e.target.src);
+                      e.target.src = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80';
+                    }}
                   />
                   <div className="text-center">
                     <h3 className="voice-card-title">{mockData.founder.name}</h3>
-                    <p className="caption mb-4">{mockData.founder.title}</p>
+                    <p className="caption mb-4 text-teal-600">{mockData.founder.title}</p>
                     
                     {/* Credentials */}
                     <div className="flex flex-wrap justify-center gap-2">
-                      <span className="btn-tag text-xs">Holistic Healing Expert</span>
-                      <span className="btn-tag text-xs">Bio-Resonance Specialist</span>
-                      <span className="btn-tag text-xs">Wellness Nutrition</span>
+                      {mockData.founder.credentials.map((credential, index) => (
+                        <span key={index} className="btn-tag text-xs">{credential}</span>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -88,15 +89,15 @@ const About = () => {
 
               {/* Quick Stats */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="voice-card accent-blue text-center hover-lift">
-                  <Users size={24} className="mx-auto mb-2" style={{ color: 'var(--accent-blue-400)' }} />
+                <div className="voice-card accent-emerald text-center hover-lift">
+                  <Users size={24} className="mx-auto mb-2 text-emerald-500" />
                   <h4 className="heading-3">1000+</h4>
-                  <p className="caption">{t('clientsTransformed')}</p>
+                  <p className="caption text-gray-600">{t('clientsTransformed')}</p>
                 </div>
-                <div className="voice-card accent-green text-center hover-lift">
-                  <Award size={24} className="mx-auto mb-2" style={{ color: 'var(--accent-green-400)' }} />
+                <div className="voice-card accent-cyan text-center hover-lift">
+                  <Award size={24} className="mx-auto mb-2 text-cyan-500" />
                   <h4 className="heading-3">15+</h4>
-                  <p className="caption">{t('yearsExperience')}</p>
+                  <p className="caption text-gray-600">{t('yearsExperience')}</p>
                 </div>
               </div>
             </div>
@@ -108,7 +109,7 @@ const About = () => {
                 style={{
                   backgroundImage: `
                     linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)),
-                    url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAuAEADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAABQMEBgACBAH/xAAxEAACAQMDAwEFCAMAAAAAAAABAgMABBEFEiEGMUFRYRMicaGxFBUjJDM0kbLRweHx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAWEQEBAQAAAAAAAAAAAAAAAAAAEQH/2gAMAwEAAhEDEQA/AO49U6NZavpVzKuY3mCSx3J3dQWGCSeO1X6G61Dcah0Fpd5Z3Jt7s5xdxDgSDG1vj2xWtDGHAP71v3lXHgXyxXOJ77VNVtLi7s/Y3ElxeXkWmwksPYygq0o49mTtzgdx8CaIQ9Q9QQayOhzqF5Bp1zGjRXHVChCzAckOcEfI/WiHoEFnLb6tYNYX0lu92huoQV/BmCFGOMZKnOCO4oxFNI87PwWyOxP/AJzUh7hZU3r/AGUlWJHUevdT3Nk64vV6PnsJ7VLGWPpaa59ndwQM2Bbn8QMD4YBB81I+qHXNj0j0xfa5q6C2tLNlWaR1LKXfAQE4H6jxwRnPfFUqcY9qOMpyRWrjmj9dSjHOvbtKu9IvJdRvoNOjsJzlkuCMrjnwwzt+B4oyM4FUpDmhKRrNVPpLqSbX9M1C1urGazubdxN/EWMGK21VlJ7ck3JxnOf5V4q5uIo1EkyOCshwCCw5/lKvOqBGOoT0Xl3kw2ctgtgIy4yAr88+f1Z5qJ61qmq3HReqPqmv6VfXcOy2jOmzGWJIycFGO3B8g48VvrdoJrGKF+lUhhjmSdp1u5HkQZBC+0AV8e+8egrfrH9Cp5r6yHSOlNYdMaTBJ1KWvp9a9s17Uh3VgZMKpPlmPk8Vve2OlLRV7j2u39VUGqKDjrO6hKWVzj8Nz7NNyKFZQRlePOQSKv8AU+hR9Q6c6zQw6hKrCSFiQWG+QMAfPCr5/r3o8Jt7DyI7Xkz9qoxOoZm06X+HS/Pf9U7ztNsWjZtgOYn7HmrPaoDvs0fNE7hQKESY6rVnfylnPY/ySLs4PlR7kVODjGKjO2pKKnTK2YZyJ8+NyoT+qz6/YtR0yx6v6Tnt9W0zUpLO6s5CyLIJGIKZPaRCOMADt2qYqoIr30B0Bp7aPFdaxr9tJPJNKpjimAdRLn3sdyWPJJ3DfPjJBZoZtPaatMZ3YK+/bv3KJUZf5NajKMfHxgGZOSJgB0zfXOe5O3H/wBR+8VxjyKyfSXOcEfOjl4bnG8Rr8mfnHPpQ6qkNOTjf3E8c1h0RgkZ3Lnu3gVQ7VXKvNKAo4rLCKHnINJDj0qSfZqGgY6wJ0pKc1uV4rUb4FFKFjP/AWeJ2GZbpCyYOGj3Y+Yyh+dRCMn2hE68g8bXFdEabFPqF49p78fYbJhXPTNpNP8APJKbOJqPP/FLNlgdMLJj5s/A+YoBuOAY42/buGR/G1X5EAHnJrXTp7ObS+oHE+mGSPVJJoEhQyLKhYEEgn9wB2hLejOBqCr25s1ByAaoyatN0wutI0BvfNKmiltzjYJTkAH4jj6ivoFdlz02rLaXq5YoUJycMB3P/m3yoW+u6da9N2mlfgzrbtcmFgTJJkjtwdpJ37/iOay/RVxqet6RZz2U6aeisJbhvw4yfgCB7wAyFIHI/wAFKL3/2Q==')
+                    url('https://images.unsplash.com/photo-1488345979593-09db0f85545f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHx3ZWxsbmVzcyUyMHNwYSUyMHRyZWF0bWVudHxlbnwwfHx8Ymx1ZXwxNzU1MTM1NDg4fDA&ixlib=rb-4.1.0&q=85')
                   `,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center'
@@ -116,7 +117,7 @@ const About = () => {
               >
                 <div className="relative z-10">
                   <div className="flex items-start space-x-3 mb-4">
-                    <Heart size={24} style={{ color: 'var(--accent-purple-400)' }} />
+                    <Heart size={24} className="text-teal-500" />
                     <div>
                       <h3 className="voice-card-title">{t('personalApproach')}</h3>
                     </div>
@@ -126,15 +127,15 @@ const About = () => {
                   </p>
                   <div className="space-y-3">
                     <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 rounded-full mt-2" style={{ background: 'var(--accent-blue-400)' }}></div>
+                      <div className="w-2 h-2 rounded-full mt-2 bg-teal-500"></div>
                       <p className="body-small">Personalized bio-resonance testing for each client</p>
                     </div>
                     <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 rounded-full mt-2" style={{ background: 'var(--accent-green-400)' }}></div>
+                      <div className="w-2 h-2 rounded-full mt-2 bg-emerald-500"></div>
                       <p className="body-small">Nutritionist-selected treatment protocols</p>
                     </div>
                     <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 rounded-full mt-2" style={{ background: 'var(--accent-orange-400)' }}></div>
+                      <div className="w-2 h-2 rounded-full mt-2 bg-cyan-500"></div>
                       <p className="body-small">Comprehensive support throughout your healing journey</p>
                     </div>
                   </div>
@@ -143,19 +144,19 @@ const About = () => {
 
               {/* Philosophy */}
               <div 
-                className="voice-card accent-orange hover-lift relative overflow-hidden"
+                className="voice-card accent-emerald hover-lift relative overflow-hidden"
                 style={{
                   backgroundImage: `
-                    linear-gradient(rgba(254, 239, 220, 0.95), rgba(254, 239, 220, 0.9)),
-                    url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAuAEADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAcDBQEGCAL/xAAtEAABAwMCBQMEAwEAAAAAAAABAgMEAAUGEQcSITFBURMiYTKBkaEUI3KxwdH/xAAZAQADAQEBAAAAAAAAAAAAAAAEBQYDAgH/xAApEQABAwMDAwMFAQAAAAAAAAABAgMEAAUREiEGMUETFFFhI4GRobHR/9oADAMBAAIRAxEAPwDqKiiivWPjyL7sn0x3lJWoJSCSSdKWTQC6o5ZWtL4JUBVl0S0KYfKJFzU6tJCWJKWGsB9Q3L4TuLbKQRvVGKEtvNLSTKhOhv8AfxQMqG3qpOmyLwVG6Mh1c5e5eO22+WYbrcdTTaG3fSPdIKUhSVaDo4HurzvL9f5LjKnkXYpjvKIhS0x2Q9uJypZUolZWTa5Dqu8d0/p+xR4oJ8W2wW1qEqElRDe/GjjG4W5sVe8TbNJaYZ0RjMGHeLvdC3nnLzdFpqFPqCGEKdxdGXUWOg5HvrdpU2lNWk9KZNMrM1KnqbdXNPe2keFKz0S02/J4xvb/APj3xZqRGvEg4yNv7G+p2aeZLxnLWZs7dLdHZtV0hXKCdBJ9Yqy8c3I9WjI8kT4FtuNwVyJNuU5WkdOo/k1Uet/H1tbfC5S1dCSKC55YY7ULbS5OfyxE0Mw5BLWbE/fYGvxPDFFUj7n9Ue2dJ5h71uPZurflCpKVKqTyPH5ORMJJOTLj3OClCi3OjMzHlG9w+U3EoX3QTz9x18Oq0Cp4vOkJlPkNSNklKgUp7qvJTJJQCOYcj26KKKKYbYQGY0jLBWJEILpWrWR8vFWqaJHJFhVKBJLRWOoV5S3cBNvGHgqrfJgzYJOhJPy3fNUlZNFFJllhKf7qVKcPJL1X/0i26K8bm9tJvB9wAAzUo9KlZSgGm24k7TP2Sk//9k=')
+                    linear-gradient(rgba(236, 254, 255, 0.95), rgba(240, 253, 250, 0.9)),
+                    url('https://images.unsplash.com/photo-1615385164509-79243b513da2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHx3ZWxsbmVzcyUyMHNwYSUyMHRyZWF0bWVudHxlbnwwfHx8Ymx1ZXwxNzU1MTM1NDg4fDA&ixlib=rb-4.1.0&q=85')
                   `,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center'
                 }}
               >
                 <div className="relative z-10">
-                  <h3 className="voice-card-title mb-4">{t('healingPhilosophy')}</h3>
-                  <blockquote className="body-large italic mb-4" style={{ color: 'var(--text-primary)' }}>
+                  <h3 className="voice-card-title mb-4 gradient-text">{t('healingPhilosophy')}</h3>
+                  <blockquote className="body-large italic mb-4 text-gray-700">
                     "{mockData.company.philosophy}"
                   </blockquote>
                   <p className="voice-card-description">
@@ -166,25 +167,25 @@ const About = () => {
               </div>
 
               {/* Specializations */}
-              <div className="voice-card accent-grey-200 hover-lift">
-                <h3 className="voice-card-title mb-4">{t('areasOfExpertise')}</h3>
+              <div className="voice-card accent-cyan hover-lift">
+                <h3 className="voice-card-title mb-4 gradient-text">{t('areasOfExpertise')}</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <p className="body-small font-medium">{t('medicalConditions')}</p>
+                    <p className="body-small font-medium text-teal-700">{t('medicalConditions')}</p>
                     <ul className="space-y-1">
-                      <li className="caption">• Arthritis & Joint Health</li>
-                      <li className="caption">• Diabetes Management</li>
-                      <li className="caption">• Anxiety & Depression</li>
-                      <li className="caption">• Weight Loss & Metabolism</li>
+                      <li className="caption text-gray-600">• Arthritis & Joint Health</li>
+                      <li className="caption text-gray-600">• Diabetes Management</li>
+                      <li className="caption text-gray-600">• Anxiety & Depression</li>
+                      <li className="caption text-gray-600">• Weight Loss & Metabolism</li>
                     </ul>
                   </div>
                   <div className="space-y-1">
-                    <p className="body-small font-medium">{t('wellnessPrograms')}</p>
+                    <p className="body-small font-medium text-teal-700">{t('wellnessPrograms')}</p>
                     <ul className="space-y-1">
-                      <li className="caption">• Detoxification Protocols</li>
-                      <li className="caption">• Anti-Aging Treatments</li>
-                      <li className="caption">• Immune System Boost</li>
-                      <li className="caption">• Beauty & Skincare</li>
+                      <li className="caption text-gray-600">• Detoxification Protocols</li>
+                      <li className="caption text-gray-600">• Anti-Aging Treatments</li>
+                      <li className="caption text-gray-600">• Immune System Boost</li>
+                      <li className="caption text-gray-600">• Beauty & Skincare</li>
                     </ul>
                   </div>
                 </div>
@@ -192,7 +193,7 @@ const About = () => {
 
               {/* CTA */}
               <div className="text-center space-y-4">
-                <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
+                <p className="body-medium text-gray-600">
                   {t('readyToDiscuss')}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
