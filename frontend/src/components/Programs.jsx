@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Clock, Users, Heart, Sparkles, Crown, Star } from 'lucide-react';
+import { Phone, Clock, Users, Heart, Sparkles, Crown, Star, Activity, Stethoscope, Zap, Leaf } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import mockData from '../data/mock';
 
@@ -12,6 +12,32 @@ const Programs = () => {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  // Group individual treatments by category
+  const treatmentCategories = mockData.individualTreatments.reduce((acc, treatment) => {
+    if (!acc[treatment.category]) {
+      acc[treatment.category] = [];
+    }
+    acc[treatment.category].push(treatment);
+    return acc;
+  }, {});
+
+  const getCategoryIcon = (category) => {
+    const icons = {
+      'Diagnostic': Stethoscope,
+      'Detox': Leaf, 
+      'Massage': Heart,
+      'Therapy': Zap,
+      'Skin Care': Sparkles,
+      'Wellness': Activity,
+      'Body Treatment': Users,
+      'Anti-Aging': Crown,
+      'Consultation': Phone,
+      'Body Contouring': Activity,
+      'Hand Care': Heart
+    };
+    return icons[category] || Activity;
   };
 
   return (
