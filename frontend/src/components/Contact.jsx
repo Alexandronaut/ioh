@@ -43,251 +43,353 @@ const Contact = () => {
   return (
     <section 
       id="contact" 
-      className="py-20 relative"
       style={{
-        background: `var(--bg-section)`
+        padding: '80px 0',
+        backgroundColor: '#FFF9F2'
       }}
     >
-      <div className="container relative z-10">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <div className="flex items-center justify-center space-x-3 mb-4">
-              <Phone size={32} style={{ color: 'var(--accent-blue-400)' }} />
-              <h2 className="heading-1">{t('contactTitle')}</h2>
-              <Phone size={32} style={{ color: 'var(--accent-blue-400)' }} />
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
+        {/* Section Header */}
+        <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+          <h2 style={{ 
+            fontSize: '2.5rem', 
+            fontWeight: '600', 
+            color: '#232323', 
+            marginBottom: '20px' 
+          }}>
+            Contact Island of Health
+          </h2>
+          <p style={{ 
+            fontSize: '1.125rem', 
+            color: '#353535', 
+            maxWidth: '600px', 
+            margin: '0 auto' 
+          }}>
+            Ready to begin your wellness journey? Contact us today for a free consultation and personalized program recommendation.
+          </p>
+        </div>
+
+        {/* Two Column Layout */}
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: '1fr 1fr', 
+          gap: '40px',
+          '@media (max-width: 768px)': {
+            gridTemplateColumns: '1fr'
+          }
+        }}>
+          
+          {/* Left Column - Contact Info */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '30px' }}>
+            
+            {/* Call Yuliya Card */}
+            <div style={{
+              backgroundColor: '#F9E8FA',
+              padding: '30px',
+              borderRadius: '12px',
+              textAlign: 'center'
+            }}>
+              <h3 style={{ 
+                fontSize: '1.5rem', 
+                fontWeight: '500', 
+                color: '#232323', 
+                marginBottom: '20px' 
+              }}>
+                Speak with Yuliya Today
+              </h3>
+              <a
+                href="tel:305-916-1248"
+                style={{
+                  display: 'block',
+                  backgroundColor: '#232323',
+                  color: 'white',
+                  padding: '15px 30px',
+                  borderRadius: '25px',
+                  textDecoration: 'none',
+                  fontSize: '1.25rem',
+                  fontWeight: '500',
+                  marginBottom: '10px'
+                }}
+              >
+                📞 305-916-1248
+              </a>
+              <p style={{ fontSize: '0.875rem', color: '#666' }}>
+                Click to call now for immediate assistance
+              </p>
             </div>
-            <p className="body-large max-w-3xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
-              {t('contactSubtitle')}
-            </p>
+
+            {/* Location Card */}
+            <div style={{
+              backgroundColor: '#E4EDF8',
+              padding: '30px',
+              borderRadius: '12px'
+            }}>
+              <h3 style={{ 
+                fontSize: '1.25rem', 
+                fontWeight: '500', 
+                color: '#232323', 
+                marginBottom: '15px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px'
+              }}>
+                📍 Visit Our Center
+              </h3>
+              <p style={{ color: '#353535', marginBottom: '5px' }}>
+                440 S Federal Highway, Unit 201
+              </p>
+              <p style={{ color: '#353535', marginBottom: '20px' }}>
+                Deerfield Beach, Florida
+              </p>
+              
+              <h4 style={{ 
+                fontSize: '1.125rem', 
+                fontWeight: '500', 
+                color: '#232323', 
+                marginBottom: '10px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px'
+              }}>
+                🕐 Hours
+              </h4>
+              <p style={{ color: '#353535', marginBottom: '20px' }}>
+                Open 7 days: 10 AM to last client
+              </p>
+              
+              <a
+                href="https://maps.google.com?q=440+S+Federal+Highway+Unit+201+Deerfield+Beach+FL"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-block',
+                  backgroundColor: 'rgba(255, 255, 255, 0.5)',
+                  color: '#232323',
+                  padding: '10px 20px',
+                  borderRadius: '20px',
+                  textDecoration: 'none',
+                  fontSize: '0.875rem'
+                }}
+              >
+                🗺️ Get Directions
+              </a>
+            </div>
+
+            {/* Transportation Card */}
+            <div style={{
+              backgroundColor: '#b8d1ba',
+              padding: '30px',
+              borderRadius: '12px'
+            }}>
+              <h3 style={{ 
+                fontSize: '1.25rem', 
+                fontWeight: '500', 
+                color: '#232323', 
+                marginBottom: '15px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px'
+              }}>
+                🚗 Transportation & Accommodations
+              </h3>
+              
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <p style={{ fontSize: '0.875rem', color: '#353535' }}>
+                  • Airport transportation included with retreat packages
+                </p>
+                <p style={{ fontSize: '0.875rem', color: '#353535' }}>
+                  • Oceanview accommodations near hotel and beach
+                </p>
+                <p style={{ fontSize: '0.875rem', color: '#353535' }}>
+                  • Private transportation available for additional cost
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Information Column */}
-            <div className="space-y-8">
-              {/* Primary Contact Card */}
-              <div className="voice-card accent-purple hover-lift">
-                <div className="text-center p-6">
-                  <h3 className="voice-card-title mb-4">{t('speakWithYuliyaToday')}</h3>
-                  <a
-                    href="tel:305-916-1248"
-                    className="btn-primary text-xl px-8 py-4 mb-4 w-full hover-scale block"
-                  >
-                    <Phone size={24} className="inline mr-3" />
-                    {mockData.company.phone}
-                  </a>
-                  <p className="caption">{t('clickToCall')}</p>
-                </div>
-              </div>
-
-              {/* Location & Hours Card */}
-              <div className="voice-card accent-blue hover-lift">
-                <div className="p-6">
-                  {/* Visit Our Center */}
-                  <div className="mb-6">
-                    <div className="flex items-start space-x-3 mb-3">
-                      <MapPin size={24} className="flex-shrink-0 mt-1" style={{ color: 'var(--accent-blue-400)' }} />
-                      <div className="flex-1">
-                        <h3 className="voice-card-title mb-2">{t('visitOurCenter')}</h3>
-                      </div>
-                    </div>
-                    <div className="ml-9">
-                      <p className="voice-card-description mb-1">{t('address')}</p>
-                      <p className="voice-card-description">{t('city')}</p>
-                    </div>
+          {/* Right Column - Contact Form */}
+          <div style={{
+            backgroundColor: 'white',
+            padding: '30px',
+            borderRadius: '12px',
+            boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
+          }}>
+            <h3 style={{ 
+              fontSize: '1.5rem', 
+              fontWeight: '500', 
+              color: '#232323', 
+              marginBottom: '25px' 
+            }}>
+              Request Your Free Consultation
+            </h3>
+            
+            {!isSubmitted ? (
+              <form onSubmit={handleSubmit}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
+                  <div>
+                    <label style={{ display: 'block', marginBottom: '5px', fontSize: '0.875rem', fontWeight: '500' }}>
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      required
+                      style={{
+                        width: '100%',
+                        padding: '12px',
+                        border: '1px solid #999',
+                        borderRadius: '8px',
+                        fontSize: '1rem'
+                      }}
+                      placeholder="Enter your name"
+                    />
                   </div>
                   
-                  {/* Hours */}
-                  <div className="mb-6">
-                    <div className="flex items-start space-x-3 mb-3">
-                      <Clock size={24} className="flex-shrink-0 mt-1" style={{ color: 'var(--accent-blue-400)' }} />
-                      <div className="flex-1">
-                        <h3 className="voice-card-title mb-2">{t('hours')}</h3>
-                      </div>
-                    </div>
-                    <div className="ml-9">
-                      <p className="voice-card-description">{t('hoursText')}</p>
-                    </div>
+                  <div>
+                    <label style={{ display: 'block', marginBottom: '5px', fontSize: '0.875rem', fontWeight: '500' }}>
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      required
+                      style={{
+                        width: '100%',
+                        padding: '12px',
+                        border: '1px solid #999',
+                        borderRadius: '8px',
+                        fontSize: '1rem'
+                      }}
+                      placeholder="(305) 000-0000"
+                    />
                   </div>
+                </div>
 
-                  {/* Directions Button */}
-                  <a
-                    href="https://maps.google.com?q=440+S+Federal+Highway+Unit+201+Deerfield+Beach+FL"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary w-full text-center hover-scale"
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{ display: 'block', marginBottom: '5px', fontSize: '0.875rem', fontWeight: '500' }}>
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      border: '1px solid #999',
+                      borderRadius: '8px',
+                      fontSize: '1rem'
+                    }}
+                    placeholder="your@email.com"
+                  />
+                </div>
+
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{ display: 'block', marginBottom: '5px', fontSize: '0.875rem', fontWeight: '500' }}>
+                    Program Interest
+                  </label>
+                  <select
+                    name="program"
+                    value={formData.program}
+                    onChange={handleInputChange}
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      border: '1px solid #999',
+                      borderRadius: '8px',
+                      fontSize: '1rem'
+                    }}
                   >
-                    <MapPin size={16} className="mr-2" />
-                    {t('getDirections')}
-                  </a>
+                    <option value="">Select a program</option>
+                    <option value="7-night">7 Night Wellness Retreat</option>
+                    <option value="9-night">9 Night Wellness Retreat</option>
+                    <option value="14-night">14 Night Wellness Retreat</option>
+                    <option value="couples">Couples Retreat</option>
+                    <option value="womens">Women's Beauty Retreat</option>
+                    <option value="medical">Medical Condition Program</option>
+                    <option value="staycation">2 Night Staycation</option>
+                    <option value="individual">Individual Treatments</option>
+                  </select>
+                </div>
+
+                <div style={{ marginBottom: '20px' }}>
+                  <label style={{ display: 'block', marginBottom: '5px', fontSize: '0.875rem', fontWeight: '500' }}>
+                    Message
+                  </label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    rows="4"
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      border: '1px solid #999',
+                      borderRadius: '8px',
+                      fontSize: '1rem',
+                      resize: 'vertical'
+                    }}
+                    placeholder="Tell us about your health goals and any specific conditions or concerns..."
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  style={{
+                    width: '100%',
+                    backgroundColor: '#232323',
+                    color: 'white',
+                    padding: '15px',
+                    border: 'none',
+                    borderRadius: '25px',
+                    fontSize: '1rem',
+                    fontWeight: '500',
+                    cursor: 'pointer'
+                  }}
+                >
+                  📤 Send Consultation Request
+                </button>
+              </form>
+            ) : (
+              <div style={{ textAlign: 'center', padding: '40px 0' }}>
+                <div style={{
+                  backgroundColor: '#b8d1ba',
+                  padding: '30px',
+                  borderRadius: '12px',
+                  maxWidth: '400px',
+                  margin: '0 auto'
+                }}>
+                  <div style={{ fontSize: '3rem', marginBottom: '15px' }}>✅</div>
+                  <h4 style={{ fontSize: '1.25rem', fontWeight: '500', marginBottom: '10px' }}>
+                    Thank You!
+                  </h4>
+                  <p style={{ fontSize: '0.875rem', color: '#353535' }}>
+                    Your consultation request has been sent. Yuliya will contact you within 24 hours to discuss your wellness goals.
+                  </p>
                 </div>
               </div>
-
-              {/* Transportation Info Card - FIXED */}
-              <div className="voice-card accent-green hover-lift">
-                <div className="p-6">
-                  <div className="flex items-start space-x-3 mb-4">
-                    <Car size={24} className="flex-shrink-0 mt-1" style={{ color: 'var(--accent-green-400)' }} />
-                    <h3 className="voice-card-title flex-1">{t('transportationAccommodations')}</h3>
-                  </div>
-                  
-                  <div className="space-y-3 ml-9">
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
-                      <p className="body-small flex-1">Airport transportation included with retreat packages</p>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
-                      <p className="body-small flex-1">Oceanview accommodations near hotel and beach</p>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ background: 'var(--accent-green-400)' }}></div>
-                      <p className="body-small flex-1">Private transportation available for additional cost</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Contact Form Column */}
-            <div className="voice-card hover-lift">
-              <div className="p-6">
-                <h3 className="voice-card-title mb-6">{t('requestConsultation')}</h3>
-                
-                {!isSubmitted ? (
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                          {t('fullName')} *
-                        </label>
-                        <input
-                          type="text"
-                          name="name"
-                          value={formData.name}
-                          onChange={handleInputChange}
-                          required
-                          className="w-full px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50"
-                          style={{ 
-                            borderColor: 'var(--border-input)',
-                            background: 'var(--bg-card)',
-                            focusRingColor: 'var(--accent-blue-400)'
-                          }}
-                          placeholder="Enter your name"
-                        />
-                      </div>
-                      
-                      <div>
-                        <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                          {t('phoneNumber')} *
-                        </label>
-                        <input
-                          type="tel"
-                          name="phone"
-                          value={formData.phone}
-                          onChange={handleInputChange}
-                          required
-                          className="w-full px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50"
-                          style={{ 
-                            borderColor: 'var(--border-input)',
-                            background: 'var(--bg-card)',
-                            focusRingColor: 'var(--accent-blue-400)'
-                          }}
-                          placeholder="(305) 000-0000"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                        {t('emailAddress')} *
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50"
-                        style={{ 
-                          borderColor: 'var(--border-input)',
-                          background: 'var(--bg-card)',
-                          focusRingColor: 'var(--accent-blue-400)'
-                        }}
-                        placeholder="your@email.com"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                        {t('programInterest')}
-                      </label>
-                      <select
-                        name="program"
-                        value={formData.program}
-                        onChange={handleInputChange}
-                        className="w-full px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-opacity-50"
-                        style={{ 
-                          borderColor: 'var(--border-input)',
-                          background: 'var(--bg-card)',
-                          focusRingColor: 'var(--accent-blue-400)'
-                        }}
-                      >
-                        <option value="">{t('selectProgram')}</option>
-                        <option value="7-night">7 Night Wellness Retreat</option>
-                        <option value="9-night">9 Night Wellness Retreat</option>
-                        <option value="14-night">14 Night Wellness Retreat</option>
-                        <option value="couples">Couples Retreat</option>
-                        <option value="womens">Women's Beauty Retreat</option>
-                        <option value="medical">Medical Condition Program</option>
-                        <option value="staycation">2 Night Staycation</option>
-                        <option value="individual">Individual Treatments</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="body-small font-medium mb-2 block" style={{ color: 'var(--text-primary)' }}>
-                        {t('message')}
-                      </label>
-                      <textarea
-                        name="message"
-                        value={formData.message}
-                        onChange={handleInputChange}
-                        rows="4"
-                        className="w-full px-4 py-3 rounded-lg border transition-colors resize-none focus:outline-none focus:ring-2 focus:ring-opacity-50"
-                        style={{ 
-                          borderColor: 'var(--border-input)',
-                          background: 'var(--bg-card)',
-                          focusRingColor: 'var(--accent-blue-400)'
-                        }}
-                        placeholder={t('messagePlaceholder')}
-                      ></textarea>
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="btn-primary w-full py-4 text-lg hover-scale"
-                    >
-                      <Send size={18} className="mr-2" />
-                      {t('sendRequest')}
-                    </button>
-                  </form>
-                ) : (
-                  <div className="text-center py-8">
-                    <div className="voice-card accent-green max-w-md mx-auto">
-                      <Check size={48} className="mx-auto mb-4" style={{ color: 'var(--accent-green-400)' }} />
-                      <h4 className="voice-card-title mb-2">{t('thankYou')}</h4>
-                      <p className="voice-card-description">
-                        {t('thankYouDesc')}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
+      
+      {/* Mobile Responsive */}
+      <style jsx>{`
+        @media (max-width: 768px) {
+          div[style*="gridTemplateColumns: '1fr 1fr'"] {
+            grid-template-columns: 1fr !important;
+          }
+          div[style*="gridTemplateColumns: '1fr 1fr'"][style*="gap: '15px'"] {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   );
 };

@@ -1,71 +1,53 @@
-/* Island of Health - Luxury Wellness Website Styles */
+/* Island of Health - Luxury Wellness Website Styles - SIMPLIFIED */
 
 /* Foundation Colors */
 :root {
-  /* Backgrounds - Wellness Adapted */
-  --bg-page: #FFF9F2;                    /* Main page background - warm cream */
-  --bg-card: #FFFFFF;                    /* All card backgrounds */
-  --bg-section: rgba(255, 244, 232, 0.6); /* Subtle section backgrounds */
-  --bg-overlay: rgba(255, 255, 255, 0.95); /* Header overlay with blur */
-  
-  /* Text Colors */
-  --text-primary: #232323;               /* Main headings and content */
-  --text-secondary: #353535;             /* Supporting text */
-  --text-muted: #353535;                /* Captions, meta text */
-  
-  /* Borders */
-  --border-primary: #999999;             /* Standard borders */
-  --border-input: #999999;               /* Form input borders */
-  --border-input-focus: #4D4D4D;         /* Focused input borders */
-  --border-light: rgba(153, 153, 153, 0.3); /* Subtle dividers */
-
-  /* Wellness Interface Accent Colors */
-  --accent-purple-400: #987D9C;     /* Purple highlights */
-  --accent-purple-200: #F9E8FA;     /* Light purple backgrounds */
-  
-  --accent-blue-400: #768597;       /* Blue highlights */
-  --accent-blue-200: #E4EDF8;       /* Light blue backgrounds */
-  
-  --accent-orange-400: #BCA182;     /* Orange highlights */
-  --accent-orange-200: #FEEFDC;     /* Light orange backgrounds */
-  
-  --accent-pink-200: #FCC9C7;       /* Light pink backgrounds */
-  --accent-green-200: #b8d1ba;      /* Light green backgrounds */
-  --accent-green-400: #4A7C59;      /* Green highlights */
-  --accent-grey-200: #E9E1E1;       /* Light grey backgrounds */
-
-  /* Glass Effect Colors */
-  --glass-bg: rgba(255, 255, 255, 0.2);      /* Glass morphism background */
-  --glass-border: rgba(0, 0, 0, 0.1);        /* Glass morphism border */
-
-  /* Hero Gradients */
+  --bg-page: #FFF9F2;
+  --bg-card: #FFFFFF;
+  --bg-section: rgba(255, 244, 232, 0.6);
+  --bg-overlay: rgba(255, 255, 255, 0.95);
+  --text-primary: #232323;
+  --text-secondary: #353535;
+  --text-muted: #353535;
+  --border-primary: #999999;
+  --border-input: #999999;
+  --border-input-focus: #4D4D4D;
+  --border-light: rgba(153, 153, 153, 0.3);
+  --accent-purple-400: #987D9C;
+  --accent-purple-200: #F9E8FA;
+  --accent-blue-400: #768597;
+  --accent-blue-200: #E4EDF8;
+  --accent-orange-400: #BCA182;
+  --accent-orange-200: #FEEFDC;
+  --accent-pink-200: #FCC9C7;
+  --accent-green-200: #b8d1ba;
+  --accent-green-400: #4A7C59;
+  --accent-grey-200: #E9E1E1;
+  --glass-bg: rgba(255, 255, 255, 0.2);
+  --glass-border: rgba(0, 0, 0, 0.1);
   --gradient-hero-warm: linear-gradient(135deg, 
-    rgba(252, 202, 199, 1) 0%,     /* Main peach background */
-    rgba(253, 215, 197, 0.8) 25%,  /* Subtle peach tint */
-    rgba(254, 241, 229, 0.6) 50%,  /* Light cream warmth */
-    rgba(255, 250, 243, 0.8) 75%,  /* Gentle cream warmth */
-    rgba(252, 202, 199, 1) 100%    /* back to same */
+    rgba(252, 202, 199, 1) 0%,
+    rgba(253, 215, 197, 0.8) 25%,
+    rgba(254, 241, 229, 0.6) 50%,
+    rgba(255, 250, 243, 0.8) 75%,
+    rgba(252, 202, 199, 1) 100%
   );
-  
-  --gradient-hero-subtle: linear-gradient(180deg,
-    rgba(252, 202, 199, 0.95) 0%,  /* Soft cream top */
-    rgba(253, 215, 197, 0.8) 40%,    /* Full cream middle */
-    rgba(252, 202, 199, 1) 100%);  /* Solid cream bottom */
 }
 
-/* App Base Styles */
+/* Reset and Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 .App {
   background: var(--bg-page);
   min-height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
 }
 
-/* Typography System */
-.font-mono {
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
-}
-
-/* Headlines */
+/* Typography */
 .heading-hero { 
   font-size: clamp(2rem, 5vw, 3rem); 
   line-height: 1.1; 
@@ -96,7 +78,6 @@
   color: var(--text-primary);
 }
 
-/* Body text */
 .body-large { 
   font-size: clamp(1rem, 2vw, 1.125rem); 
   line-height: 1.6; 
@@ -125,30 +106,13 @@
   color: var(--text-muted);
 }
 
-/* Interactive elements */
-.button-text { 
-  font-family: 'SF Mono', monospace; 
-  font-size: 0.875rem; 
-  font-weight: 500; 
-  text-transform: uppercase; 
-  letter-spacing: 0.025em;
-}
-
-.mono-text { 
-  font-family: 'SF Mono', monospace; 
-  font-size: 0.875rem; 
-  font-weight: 400; 
-  color: var(--text-muted);
-}
-
-/* Primary Buttons - Black CTA Style */
+/* Buttons - SIMPLIFIED */
 .btn-primary {
   background: var(--text-primary);
   color: white;
   border: none;
-  border-radius: 2rem; /* Pill/Capsule - High corner radius */
+  border-radius: 2rem;
   padding: 0.75rem 1.2rem;
-  font-family: 'SF Mono', monospace;
   font-size: 0.875rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -168,18 +132,12 @@
   transform: scale(1.02);
 }
 
-.btn-primary:active {
-  transform: scale(0.98);
-}
-
-/* Secondary Buttons - Glass Effect Style */
 .btn-secondary {
   background: var(--glass-bg);
   color: var(--text-primary);
   border: 1px solid var(--glass-border);
-  border-radius: 2rem; /* Pill/Capsule - High corner radius */
+  border-radius: 2rem;
   padding: 0.75rem 1.2rem;
-  font-family: 'SF Mono', monospace;
   font-size: 0.875rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -188,7 +146,6 @@
   transition: all 0.2s ease;
   min-height: 2.25rem;
   backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -202,16 +159,11 @@
   transform: scale(1.02);
 }
 
-.btn-secondary:active {
-  transform: scale(0.98);
-}
-
-/* Navigation Buttons - Circular Style */
 .btn-nav {
   background: transparent;
   color: var(--text-primary);
   border: 1px solid var(--glass-border);
-  border-radius: 50%; /* Circular - Full rounded */
+  border-radius: 50%;
   width: 2.25rem;
   height: 2.25rem;
   cursor: pointer;
@@ -227,18 +179,12 @@
   border-color: var(--text-primary);
 }
 
-.btn-nav:active {
-  transform: scale(0.95);
-}
-
-/* Tag/Category Buttons */
 .btn-tag {
   background: transparent;
   color: var(--text-primary);
   border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 2rem; /* Pill/Capsule - High corner radius */
+  border-radius: 2rem;
   padding: 0.5rem 1rem;
-  font-family: 'SF Mono', monospace;
   font-size: 0.75rem;
   font-weight: 400;
   text-transform: uppercase;
@@ -260,20 +206,16 @@
   border-color: var(--text-primary);
 }
 
-/* Wellness Interface Cards - FIXED LAYOUT */
+/* Cards - COMPLETELY SIMPLIFIED */
 .voice-card {
   background: var(--bg-card);
-  border-radius: 0.75rem;
-  padding: 0;
+  border-radius: 12px;
+  padding: 24px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
   transition: all 0.3s ease;
   position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 200px;
   width: 100%;
+  display: block;
 }
 
 .voice-card:hover {
@@ -284,7 +226,7 @@
 .voice-card-title {
   font-size: 1.25rem;
   font-weight: 500;
-  margin-bottom: 0.75rem;
+  margin-bottom: 12px;
   color: var(--text-primary);
 }
 
@@ -292,11 +234,9 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-secondary);
-  margin-bottom: 1rem;
-  flex-grow: 1;
+  margin-bottom: 16px;
 }
 
-/* Accent Color Variations for Cards */
 .voice-card.accent-purple { background: var(--accent-purple-200); }
 .voice-card.accent-blue { background: var(--accent-blue-200); }
 .voice-card.accent-orange { background: var(--accent-orange-200); }
@@ -304,7 +244,7 @@
 .voice-card.accent-green { background: var(--accent-green-200); }
 .voice-card.accent-grey-200 { background: var(--accent-grey-200); }
 
-/* Header Navigation - Fixed Overlay */
+/* Header */
 .header-nav {
   position: fixed;
   top: 0;
@@ -314,66 +254,38 @@
   height: 80px;
   background: var(--bg-overlay);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.2rem;
-  transition: all 0.3s ease;
+  padding: 0 24px;
   border-bottom: 1px solid var(--border-light);
 }
 
-.logo {
-  height: 1.2rem;
-  width: auto;
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-/* Layout System - IMPROVED */
-.ai-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  max-width: 1280px;
+/* Layout - SIMPLIFIED */
+.container {
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
 }
 
-/* Wellness Interface Grid - FIXED */
 .voice-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  gap: 24px;
   margin: 0 auto;
-  max-width: 1280px;
+  max-width: 1200px;
 }
 
-/* Container System - IMPROVED */
-.container {
-  max-width: 1280px;
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1.5rem;
-  width: 100%;
-  box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
-  .container {
-    padding: 0 2rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .container {
-    padding: 0 2rem;
-  }
-}
-
-/* Hero Section Pattern */
+/* Hero */
 .hero-section {
   background: var(--gradient-hero-warm);
   min-height: 100vh;
@@ -381,7 +293,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 6rem 1.5rem 4rem;
+  padding: 100px 20px 60px;
   position: relative;
 }
 
@@ -395,77 +307,29 @@
 .hero-announcement {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
   background: rgba(255, 255, 255, 0.4);
-  border-radius: 2rem;
-  padding: 0.5rem 1rem;
-  margin-bottom: 2rem;
-  font-family: 'SF Mono', monospace;
-  font-size: 0.75rem;
+  border-radius: 32px;
+  padding: 8px 16px;
+  margin-bottom: 32px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.025em;
   backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
 }
 
 .hero-title {
-  margin-bottom: 1.5rem;
+  margin-bottom: 24px;
 }
 
 .hero-subtitle {
-  margin-bottom: 2.5rem;
+  margin-bottom: 40px;
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Responsive Design - IMPROVED */
-@media (min-width: 768px) and (max-width: 1279px) {
-  .voice-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-  
-  .ai-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .voice-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-  
-  .voice-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-  }
-}
-
-@media (max-width: 767px) {
-  .hero-section {
-    padding: 5rem 1rem 3rem;
-    min-height: 90vh;
-  }
-  
-  .voice-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  
-  .ai-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  
-  .container {
-    padding: 0 1rem;
-  }
-}
-
-/* Hover Animations - Enhanced */
+/* Animations */
 .hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -483,36 +347,33 @@
   transform: scale(1.03);
 }
 
-.hover-scale:active {
-  transform: scale(0.97);
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 80px 16px 48px;
+    min-height: 90vh;
+  }
+  
+  .voice-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .ai-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .container {
+    padding: 0 16px;
+  }
+  
+  .header-nav {
+    padding: 0 16px;
+  }
 }
 
-/* Form Improvements */
-input:focus, textarea:focus, select:focus {
-  border-color: var(--border-input-focus) !important;
-  box-shadow: 0 0 0 2px rgba(118, 133, 151, 0.2) !important;
-  outline: none;
-}
-
-/* Better Text Wrapping */
-.voice-card-title,
-.voice-card-description {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-/* Better section spacing */
+/* Section spacing */
 section {
   scroll-margin-top: 100px;
-}
-
-/* Fix overlapping issues */
-* {
-  box-sizing: border-box;
-}
-
-/* Ensure no absolute positioning conflicts in cards */
-.voice-card > * {
-  position: relative;
-  z-index: 1;
 }
