@@ -71,12 +71,13 @@ const Programs = () => {
 
         {/* Signature Retreat Programs */}
         {activeTab === 'retreats' && (
-          <div className="voice-grid">
+          <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {mockData.retreatPrograms.map((program) => (
               <div 
                 key={program.id} 
-                className={`voice-card ${program.popular ? 'accent-purple' : 'accent-blue'} relative hover-lift`}
+                className={`voice-card ${program.popular ? 'accent-purple' : 'accent-blue'} relative hover-lift flex flex-col h-full`}
                 style={{
+                  minHeight: '600px',
                   backgroundImage: program.popular 
                     ? `linear-gradient(rgba(249, 232, 250, 0.95), rgba(249, 232, 250, 0.9)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjByZXNvcnR8ZW58MHx8fHwxNzU1MTMyMzE5fDA&ixlib=rb-4.1.0&q=85')`
                     : `linear-gradient(rgba(228, 237, 248, 0.95), rgba(228, 237, 248, 0.9)), url('https://images.unsplash.com/photo-1549294413-26f195200c16?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjByZXNvcnR8ZW58MHx8fHwxNzU1MTMyMzE5fDA&ixlib=rb-4.1.0&q=85')`,
@@ -104,10 +105,10 @@ const Programs = () => {
                   </div>
                 </div>
 
-                <p className="voice-card-description">{program.description}</p>
+                <p className="voice-card-description mb-6">{program.description}</p>
 
                 {/* Includes List */}
-                <div className="mb-6">
+                <div className="mb-6 flex-grow">
                   <h4 className="heading-3 mb-3">{t('whatsIncluded')}</h4>
                   <ul className="space-y-2">
                     {program.includes.slice(0, 4).map((item, index) => (
@@ -125,24 +126,24 @@ const Programs = () => {
                   </ul>
                 </div>
 
-                {/* Price and CTA */}
+                {/* Price and CTA - Fixed at bottom */}
                 <div className="mt-auto">
                   <div className="flex items-center justify-between mb-4">
                     <span className="heading-3" style={{ color: 'var(--text-primary)' }}>
                       {program.price}
                     </span>
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-2">
+                  <div className="flex flex-col gap-2">
                     <a
                       href="tel:305-916-1248"
-                      className="btn-primary flex-1 text-center hover-scale"
+                      className="btn-primary text-center hover-scale"
                     >
                       <Phone size={14} className="mr-2" />
                       {t('callForDetails')}
                     </a>
                     <button 
                       onClick={scrollToContact}
-                      className="btn-secondary flex-1 hover-scale"
+                      className="btn-secondary hover-scale"
                     >
                       {t('getQuote')}
                     </button>
@@ -155,12 +156,13 @@ const Programs = () => {
 
         {/* Medical Condition Programs */}
         {activeTab === 'medical' && (
-          <div className="voice-grid">
+          <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {mockData.specializedPrograms[0].programs.map((program, index) => (
               <div 
                 key={index} 
-                className="voice-card accent-green hover-lift"
+                className="voice-card accent-green hover-lift flex flex-col h-full"
                 style={{
+                  minHeight: '500px',
                   backgroundImage: `
                     linear-gradient(rgba(184, 209, 186, 0.95), rgba(184, 209, 186, 0.9)),
                     url('https://images.pexels.com/photos/33405520/pexels-photo-33405520.jpeg')
@@ -177,7 +179,7 @@ const Programs = () => {
                   </div>
                 </div>
 
-                <div className="mb-6">
+                <div className="mb-6 flex-grow">
                   <h4 className="heading-3 mb-3">Key Treatments:</h4>
                   <div className="flex flex-wrap gap-2">
                     {program.treatments.map((treatment, idx) => (
@@ -188,17 +190,17 @@ const Programs = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2 mt-auto">
+                <div className="flex flex-col gap-2 mt-auto">
                   <a
                     href="tel:305-916-1248"
-                    className="btn-primary flex-1 text-center hover-scale"
+                    className="btn-primary text-center hover-scale"
                   >
                     <Phone size={14} className="mr-2" />
                     {t('consultNow')}
                   </a>
                   <button 
                     onClick={scrollToContact}
-                    className="btn-secondary flex-1 hover-scale"
+                    className="btn-secondary hover-scale"
                   >
                     {t('learnMore')}
                   </button>
@@ -210,12 +212,13 @@ const Programs = () => {
 
         {/* Women's Beauty Programs */}
         {activeTab === 'beauty' && (
-          <div className="voice-grid">
+          <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {mockData.specializedPrograms[1].programs.map((program, index) => (
               <div 
                 key={index} 
-                className="voice-card accent-pink hover-lift"
+                className="voice-card accent-pink hover-lift flex flex-col h-full"
                 style={{
+                  minHeight: '500px',
                   backgroundImage: `
                     linear-gradient(rgba(252, 201, 199, 0.95), rgba(252, 201, 199, 0.9)),
                     url('https://images.pexels.com/photos/6620882/pexels-photo-6620882.jpeg')
@@ -232,7 +235,7 @@ const Programs = () => {
                   </div>
                 </div>
 
-                <div className="mb-6">
+                <div className="mb-6 flex-grow">
                   <h4 className="heading-3 mb-3">Beauty Treatments:</h4>
                   <div className="flex flex-wrap gap-2">
                     {program.treatments.map((treatment, idx) => (
@@ -243,17 +246,17 @@ const Programs = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2 mt-auto">
+                <div className="flex flex-col gap-2 mt-auto">
                   <a
                     href="tel:305-916-1248"
-                    className="btn-primary flex-1 text-center hover-scale"
+                    className="btn-primary text-center hover-scale"
                   >
                     <Phone size={14} className="mr-2" />
                     {t('bookBeautyRetreat')}
                   </a>
                   <button 
                     onClick={scrollToContact}
-                    className="btn-secondary flex-1 hover-scale"
+                    className="btn-secondary hover-scale"
                   >
                     {t('getInfo')}
                   </button>
@@ -265,12 +268,13 @@ const Programs = () => {
 
         {/* Couples Programs */}
         {activeTab === 'couples' && (
-          <div className="voice-grid">
+          <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {mockData.specializedPrograms[2].programs.map((program, index) => (
               <div 
                 key={index} 
-                className="voice-card accent-orange hover-lift"
+                className="voice-card accent-orange hover-lift flex flex-col h-full"
                 style={{
+                  minHeight: '500px',
                   backgroundImage: `
                     linear-gradient(rgba(254, 239, 220, 0.95), rgba(254, 239, 220, 0.9)),
                     url('https://images.unsplash.com/photo-1561501900-3701fa6a0864?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjByZXNvcnR8ZW58MHx8fHwxNzU1MTMyMzE5fDA&ixlib=rb-4.1.0&q=85')
@@ -287,7 +291,7 @@ const Programs = () => {
                   </div>
                 </div>
 
-                <div className="mb-6">
+                <div className="mb-6 flex-grow">
                   <h4 className="heading-3 mb-3">Couples Experience:</h4>
                   <div className="flex flex-wrap gap-2">
                     {program.treatments.map((treatment, idx) => (
@@ -298,17 +302,17 @@ const Programs = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2 mt-auto">
+                <div className="flex flex-col gap-2 mt-auto">
                   <a
                     href="tel:305-916-1248"
-                    className="btn-primary flex-1 text-center hover-scale"
+                    className="btn-primary text-center hover-scale"
                   >
                     <Phone size={14} className="mr-2" />
                     {t('bookCouplesRetreat')}
                   </a>
                   <button 
                     onClick={scrollToContact}
-                    className="btn-secondary flex-1 hover-scale"
+                    className="btn-secondary hover-scale"
                   >
                     {t('learnMore')}
                   </button>
