@@ -31,6 +31,7 @@
   
   --accent-pink-200: #FCC9C7;       /* Light pink backgrounds */
   --accent-green-200: #b8d1ba;      /* Light green backgrounds */
+  --accent-green-400: #4A7C59;      /* Green highlights */
   --accent-grey-200: #E9E1E1;       /* Light grey backgrounds */
 
   /* Glass Effect Colors */
@@ -249,6 +250,7 @@
   justify-content: center;
   text-decoration: none;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .btn-tag.active,
@@ -258,19 +260,19 @@
   border-color: var(--text-primary);
 }
 
-/* Wellness Interface Cards */
+/* Wellness Interface Cards - Improved Layout */
 .voice-card {
   background: var(--bg-card);
   border-radius: 0.75rem; /* Rounded rectangle - Medium corner radius */
-  padding: 1.2rem;
+  padding: 1.5rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
   transition: all 0.3s ease;
-  cursor: pointer;
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 200px;
 }
 
 .voice-card:hover {
@@ -281,15 +283,16 @@
 .voice-card-title {
   font-size: 1.25rem;
   font-weight: 500;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
   color: var(--text-primary);
 }
 
 .voice-card-description {
   font-size: 0.875rem;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--text-secondary);
   margin-bottom: 1rem;
+  flex-grow: 1;
 }
 
 /* Accent Color Variations for Cards */
@@ -316,6 +319,7 @@
   justify-content: space-between;
   padding: 0 1.2rem;
   transition: all 0.3s ease;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .logo {
@@ -329,40 +333,40 @@
   gap: 1rem;
 }
 
-/* Layout System */
+/* Layout System - Improved Grid */
 .ai-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem 1.2rem;
-  padding: 1.2rem;
+  gap: 2rem;
   max-width: 1280px;
   margin: 0 auto;
 }
 
-/* Wellness Interface Grid */
+/* Wellness Interface Grid - Better Spacing */
 .voice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.2rem;
-  padding: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 0 auto;
+  max-width: 1280px;
 }
 
-/* Container System */
+/* Container System - Improved */
 .container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.2rem;
+  padding: 0 1.5rem;
 }
 
 @media (min-width: 768px) {
   .container {
-    padding: 0 2.25rem;
+    padding: 0 2rem;
   }
 }
 
 @media (min-width: 1280px) {
   .container {
-    padding: 0;
+    padding: 0 2rem;
   }
 }
 
@@ -374,7 +378,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 5rem 1.2rem 3rem;
+  padding: 6rem 1.5rem 4rem;
   position: relative;
 }
 
@@ -388,7 +392,7 @@
 }
 
 .hero-content {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
   position: relative;
   z-index: 2;
@@ -400,8 +404,8 @@
   gap: 0.5rem;
   background: rgba(255, 255, 255, 0.4);
   border-radius: 2rem;
-  padding: 0.25rem 0.75rem;
-  margin-bottom: 1.2rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 2rem;
   font-family: 'SF Mono', monospace;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -411,22 +415,27 @@
 }
 
 .hero-title {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-subtitle {
-  margin-bottom: 2rem;
-  max-width: 600px;
+  margin-bottom: 2.5rem;
+  max-width: 700px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Responsive Design */
+/* Responsive Design - Improved */
 @media (min-width: 768px) and (max-width: 1279px) {
   /* Tablet */
   .voice-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
+    gap: 1.5rem;
+  }
+  
+  .ai-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
 }
 
@@ -444,41 +453,51 @@
 }
 
 @media (max-width: 767px) {
-  /* Mobile */
+  /* Mobile - Better Spacing */
   .hero-section {
-    padding: 6rem 1rem 2rem;
-    min-height: 80vh;
+    padding: 5rem 1rem 3rem;
+    min-height: 90vh;
   }
   
   .voice-card {
-    padding: 1rem;
+    padding: 1.25rem;
+    min-height: 180px;
   }
   
   .btn-primary,
   .btn-secondary {
     width: 100%;
     min-height: 3rem;
+    padding: 1rem 1.5rem;
   }
   
   .header-nav {
     padding: 0 1rem;
   }
   
+  .voice-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
   .ai-grid {
     grid-template-columns: 1fr;
-    gap: 1.2rem;
-    padding: 1rem;
+    gap: 1.5rem;
+  }
+  
+  .container {
+    padding: 0 1rem;
   }
 }
 
-/* Hover Animations */
+/* Hover Animations - Enhanced */
 .hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .hover-lift:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
 }
 
 .hover-scale {
@@ -486,24 +505,48 @@
 }
 
 .hover-scale:hover {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .hover-scale:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
-/* Spacing System */
+/* Spacing System - Better Organization */
 .space-xs { margin: 0.5rem; }
 .space-sm { margin: 1rem; }
-.space-md { margin: 1.2rem; }
+.space-md { margin: 1.5rem; }
 .space-lg { margin: 2rem; }
 .space-xl { margin: 3rem; }
 .space-2xl { margin: 5rem; }
 
 .pad-xs { padding: 0.5rem; }
 .pad-sm { padding: 1rem; }
-.pad-md { padding: 1.2rem; }
+.pad-md { padding: 1.5rem; }
 .pad-lg { padding: 2rem; }
 .pad-xl { padding: 3rem; }
 .pad-2xl { padding: 5rem; }
+
+/* Form Improvements */
+input:focus, textarea:focus, select:focus {
+  border-color: var(--border-input-focus) !important;
+  box-shadow: 0 0 0 2px rgba(118, 133, 151, 0.2) !important;
+  outline: none;
+}
+
+/* Better Text Wrapping */
+.voice-card-title,
+.voice-card-description {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Improved Button Spacing */
+.btn-primary, .btn-secondary, .btn-tag {
+  margin: 0.25rem;
+}
+
+/* Better section spacing */
+section {
+  scroll-margin-top: 100px;
+}

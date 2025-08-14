@@ -1,46 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Phone, Menu, X, MapPin } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Header = () => {
+  const { currentLanguage, toggleLanguage, t } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [currentLanguage, setCurrentLanguage] = useState('en');
-  const [translations, setTranslations] = useState({});
-
-  // Translation content
-  const languageContent = {
-    en: {
-      home: "Home",
-      programs: "Programs", 
-      about: "About Yuliya",
-      testimonials: "Testimonials",
-      contact: "Contact",
-      address: "440 S Federal Highway, Unit 201",
-      city: "Deerfield Beach, Florida",
-      hours: "Open 7 days: 10 AM to last client",
-      callNow: "Call Now: 305-916-1248"
-    },
-    ru: {
-      home: "Главная",
-      programs: "Программы",
-      about: "О Юлии",
-      testimonials: "Отзывы", 
-      contact: "Контакт",
-      address: "440 S Federal Highway, Unit 201",
-      city: "Дирфилд Бич, Флорида",
-      hours: "Открыто 7 дней: 10:00 до последнего клиента",
-      callNow: "Звоните: 305-916-1248"
-    }
-  };
-
-  useEffect(() => {
-    setTranslations(languageContent[currentLanguage]);
-  }, [currentLanguage]);
-
-  const toggleLanguage = () => {
-    const newLanguage = currentLanguage === 'en' ? 'ru' : 'en';
-    setCurrentLanguage(newLanguage);
-    setTranslations(languageContent[newLanguage]);
-  };
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
@@ -90,35 +54,35 @@ const Header = () => {
               className="text-sm font-medium hover:text-opacity-70 transition-colors"
               style={{ color: 'var(--text-primary)' }}
             >
-              {translations.home || 'Home'}
+              {t('home')}
             </button>
             <button 
               onClick={() => scrollToSection('programs')}
               className="text-sm font-medium hover:text-opacity-70 transition-colors"
               style={{ color: 'var(--text-primary)' }}
             >
-              {translations.programs || 'Programs'}
+              {t('programs')}
             </button>
             <button 
               onClick={() => scrollToSection('about')}
               className="text-sm font-medium hover:text-opacity-70 transition-colors"
               style={{ color: 'var(--text-primary)' }}
             >
-              {translations.about || 'About Yuliya'}
+              {t('about')}
             </button>
             <button 
               onClick={() => scrollToSection('testimonials')}
               className="text-sm font-medium hover:text-opacity-70 transition-colors"
               style={{ color: 'var(--text-primary)' }}
             >
-              {translations.testimonials || 'Testimonials'}
+              {t('testimonials')}
             </button>
             <button 
               onClick={() => scrollToSection('contact')}
               className="text-sm font-medium hover:text-opacity-70 transition-colors"
               style={{ color: 'var(--text-primary)' }}
             >
-              {translations.contact || 'Contact'}
+              {t('contact')}
             </button>
           </nav>
 
@@ -127,7 +91,7 @@ const Header = () => {
             {/* Language Toggle */}
             <button
               onClick={toggleLanguage}
-              className="btn-tag text-xs"
+              className="btn-tag text-xs hover-scale"
             >
               {currentLanguage === 'en' ? 'RU' : 'EN'}
             </button>
@@ -135,7 +99,7 @@ const Header = () => {
             {/* Phone Number - Desktop */}
             <a
               href="tel:305-916-1248"
-              className="hidden lg:flex btn-primary items-center space-x-2"
+              className="hidden lg:flex btn-primary items-center space-x-2 hover-scale"
             >
               <Phone size={16} />
               <span>305-916-1248</span>
@@ -161,53 +125,53 @@ const Header = () => {
                   className="text-left py-2 text-sm font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  {translations.home || 'Home'}
+                  {t('home')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('programs')}
                   className="text-left py-2 text-sm font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  {translations.programs || 'Programs'}
+                  {t('programs')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('about')}
                   className="text-left py-2 text-sm font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  {translations.about || 'About Yuliya'}
+                  {t('about')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('testimonials')}
                   className="text-left py-2 text-sm font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  {translations.testimonials || 'Testimonials'}
+                  {t('testimonials')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('contact')}
                   className="text-left py-2 text-sm font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  {translations.contact || 'Contact'}
+                  {t('contact')}
                 </button>
                 
                 {/* Mobile Phone Button */}
                 <a
                   href="tel:305-916-1248"
-                  className="btn-primary w-full text-center py-3 mt-4"
+                  className="btn-primary w-full text-center py-3 mt-4 hover-scale"
                 >
                   <Phone size={18} className="inline mr-2" />
-                  {translations.callNow || 'Call Now: 305-916-1248'}
+                  {t('callNowBtn')}
                 </a>
                 
                 {/* Mobile Address */}
                 <div className="flex items-start space-x-2 pt-4 border-t" style={{ borderColor: 'var(--border-light)' }}>
                   <MapPin size={16} className="mt-1" style={{ color: 'var(--text-muted)' }} />
                   <div>
-                    <p className="caption">{translations.address || '440 S Federal Highway, Unit 201'}</p>
-                    <p className="caption">{translations.city || 'Deerfield Beach, Florida'}</p>
-                    <p className="caption">{translations.hours || 'Open 7 days: 10 AM to last client'}</p>
+                    <p className="caption">{t('address')}</p>
+                    <p className="caption">{t('city')}</p>
+                    <p className="caption">{t('hoursText')}</p>
                   </div>
                 </div>
               </nav>
