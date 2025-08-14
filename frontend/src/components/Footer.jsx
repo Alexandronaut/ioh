@@ -1,8 +1,11 @@
 import React from 'react';
 import { Phone, MapPin, Clock, Mail, Heart } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import mockData from '../data/mock';
 
 const Footer = () => {
+  const { t } = useLanguage();
+
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -25,59 +28,60 @@ const Footer = () => {
               
               <div className="space-y-3">
                 <div className="flex items-start space-x-3">
-                  <MapPin size={16} className="mt-1 opacity-70" />
+                  <MapPin size={16} className="mt-1 opacity-70 flex-shrink-0" />
                   <div>
-                    <p className="body-small">{mockData.company.address}</p>
+                    <p className="body-small">{t('address')}</p>
+                    <p className="body-small">{t('city')}</p>
                   </div>
                 </div>
                 
                 <div className="flex items-center space-x-3">
-                  <Clock size={16} className="opacity-70" />
-                  <p className="body-small">{mockData.company.hours}</p>
+                  <Clock size={16} className="opacity-70 flex-shrink-0" />
+                  <p className="body-small">{t('hoursText')}</p>
                 </div>
               </div>
             </div>
 
             {/* Quick Links */}
             <div className="space-y-4">
-              <h4 className="heading-3" style={{ color: 'white' }}>Quick Links</h4>
+              <h4 className="heading-3" style={{ color: 'white' }}>{t('quickLinks')}</h4>
               <nav className="space-y-2">
                 <button 
                   onClick={() => scrollToSection('home')}
                   className="block body-small hover:opacity-70 transition-opacity text-left"
                 >
-                  Home
+                  {t('home')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('programs')}
                   className="block body-small hover:opacity-70 transition-opacity text-left"
                 >
-                  Retreat Programs
+                  {t('programs')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('about')}
                   className="block body-small hover:opacity-70 transition-opacity text-left"
                 >
-                  About Yuliya
+                  {t('about')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('testimonials')}
                   className="block body-small hover:opacity-70 transition-opacity text-left"
                 >
-                  Testimonials
+                  {t('testimonials')}
                 </button>
                 <button 
                   onClick={() => scrollToSection('contact')}
                   className="block body-small hover:opacity-70 transition-opacity text-left"
                 >
-                  Contact
+                  {t('contact')}
                 </button>
               </nav>
             </div>
 
             {/* Programs */}
             <div className="space-y-4">
-              <h4 className="heading-3" style={{ color: 'white' }}>Our Programs</h4>
+              <h4 className="heading-3" style={{ color: 'white' }}>{t('ourPrograms')}</h4>
               <div className="space-y-2">
                 <p className="body-small opacity-80">7/9/14 Night Wellness Retreats</p>
                 <p className="body-small opacity-80">Medical Condition Programs</p>
@@ -90,7 +94,7 @@ const Footer = () => {
 
             {/* Contact */}
             <div className="space-y-4">
-              <h4 className="heading-3" style={{ color: 'white' }}>Contact Us</h4>
+              <h4 className="heading-3" style={{ color: 'white' }}>{t('contactUs')}</h4>
               <div className="space-y-3">
                 <a
                   href="tel:305-916-1248"
@@ -108,7 +112,7 @@ const Footer = () => {
               
               {/* Languages */}
               <div className="mt-6">
-                <p className="caption opacity-60 mb-2">Languages Spoken:</p>
+                <p className="caption opacity-60 mb-2">{t('languagesSpoken')}</p>
                 <div className="flex space-x-2">
                   <span className="btn-tag text-xs bg-white bg-opacity-10 border-white border-opacity-20 text-white">
                     English
@@ -125,14 +129,14 @@ const Footer = () => {
           <div className="bg-white bg-opacity-10 rounded-lg p-6 mb-8">
             <div className="text-center">
               <h3 className="heading-2 mb-3" style={{ color: 'white' }}>
-                Ready to Transform Your Health?
+                {t('readyToTransform')}
               </h3>
               <p className="body-medium opacity-90 mb-4">
-                Call now for your free consultation and personalized program recommendation
+                {t('callForConsultation')}
               </p>
               <a
                 href="tel:305-916-1248"
-                className="btn-secondary text-center px-8 py-3"
+                className="btn-secondary text-center px-8 py-3 hover-scale"
                 style={{ 
                   background: 'white', 
                   color: 'var(--text-primary)',
@@ -140,7 +144,7 @@ const Footer = () => {
                 }}
               >
                 <Phone size={18} className="mr-2" />
-                Call 305-916-1248 Now
+                {t('callNow')}
               </a>
             </div>
           </div>
@@ -150,7 +154,7 @@ const Footer = () => {
             <div className="flex items-center space-x-2 mb-4 md:mb-0">
               <Heart size={16} className="opacity-70" />
               <p className="caption opacity-70">
-                © 2025 Island of Health. Dedicated to your wellness journey.
+                © 2025 Island of Health. {t('dedicatedToWellness')}
               </p>
             </div>
             
